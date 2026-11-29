@@ -361,7 +361,7 @@ describe("security — input length limits", () => {
 
 // ─── 8. last_n parameter ────────────────────────────────────────────────────
 
-import { parseLastN, applyLastN, extractMatchIds } from "@/lib/cricketUtils";
+import { parseLastN, applyLastN, extractMatchIds, parseBowlType, parseBowlArm } from "@/lib/cricketUtils";
 
 describe("last_n parameter", () => {
   it("parseLastN returns null for absent value", () => {
@@ -443,5 +443,66 @@ describe("last_n parameter", () => {
     const result = applyLastN(t20Matches, 1);
     expect(result).toHaveLength(1);
     expect(result[0].match_id).toBe("m1");
+  });
+});
+
+// ─── 9. Matchup split filters (vs_bowl_type / vs_bowl_arm) ──────────────────
+
+describe("matchup split — parseBowlType", () => {
+  it("returns null for absent value", () => {
+    expect(parseBowlType(null)).toBeNull();
+    expect(parseBowlType("")).toBeNull();
+  });
+
+  it("returns 'pace' for pace (case-insensitive)", () => {
+    expect(parseBowlType("pace")).toBe("pace");
+    expect(parseBowlType("Pace")).toBe("pace");
+    expect(parseBowlType("PACE")).toBe("pace");
+  });
+
+  it("returns 'spin' for spin (case-insensitive)", () => {
+    expect(parseBowlType("spin")).toBe("spin");
+    expect(parseBowlType("Spin")).toBe("spin");
+  });
+
+  it("returns null for invalid values", () => {
+    expect(parseBowlType("fast")).toBeNull();
+    expect(parseBowlType("medium")).toBeNull();
+    expect(parseBowlType("left")).toBeNull();
+    expect(parseBowlType("orthodox")).toBeNull();
+  });
+
+  it("trims whitespace before validating", () => {
+    expect(parseBowlType("  pace  ")).toBe("pace");
+    expect(parseBowlType(" spin ")).toBe("spin");
+  });
+});
+
+describe("matchup split — parseBowlArm", () => {
+  it("returns null for absent value", () => {
+    expect(parseBowlArm(null)).toBeNull();
+    expect(parseBowlArm("")).toBeNull();
+  });
+
+  it("returns 'left' for left (case-insensitive)", () => {
+    expect(parseBowlArm("left")).toBe("left");
+    expect(parseBowlArm("Left")).toBe("left");
+    expect(parseBowlArm("LEFT")).toBe("left");
+  });
+
+  it("returns 'right' for right (case-insensitive)", () => {
+    expect(parseBowlArm("right")).toBe("right");
+    expect(parseBowlArm("Right")).toBe("right");
+  });
+
+  it("returns null for invalid values", () => {
+    expect(parseBowlArm("both")).toBeNull();
+    expect(parseBowlArm("pace")).toBeNull();
+    expect(parseBowlArm("spin")).toBeNull();
+  });
+
+  it("trims whitespace before validating", () => {
+    expect(parseBowlArm("  left  ")).toBe("left");
+    expect(parseBowlArm(" right ")).toBe("right");
   });
 });

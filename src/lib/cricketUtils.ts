@@ -202,3 +202,22 @@ export function parseLastN(raw: string | null): number | null {
 export function extractMatchIds(matches: MatchJSON[]): string[] {
   return matches.map((m) => m.match_id);
 }
+
+// ─── Matchup Split Helpers (vs_bowl_type / vs_bowl_arm) ─────────────────────
+// Validate the vs_bowl_type query parameter. Only "pace" and "spin" are valid.
+// Returns null if absent or invalid.
+export function parseBowlType(raw: string | null): string | null {
+  if (!raw) return null;
+  const normalized = raw.trim().toLowerCase();
+  if (normalized === "pace" || normalized === "spin") return normalized;
+  return null;
+}
+
+// Validate the vs_bowl_arm query parameter. Only "left" and "right" are valid.
+// Returns null if absent or invalid.
+export function parseBowlArm(raw: string | null): string | null {
+  if (!raw) return null;
+  const normalized = raw.trim().toLowerCase();
+  if (normalized === "left" || normalized === "right") return normalized;
+  return null;
+}

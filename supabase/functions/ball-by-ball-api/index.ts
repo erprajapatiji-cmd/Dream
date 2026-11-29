@@ -89,6 +89,17 @@ interface PlayerStatsJSON {
   };
 }
 
+interface MatchupStatsJSON {
+  player: string;
+  matches: number;
+  runs: number;
+  balls: number;
+  outs: number;
+  six_count: number;
+  average: number | null;
+  strike_rate: number | null;
+}
+
 type TigzigRow = Record<string, unknown>;
 
 type SupabaseQuery = {
@@ -233,7 +244,25 @@ function parseMatchFilters(url: URL): MatchFilters | { error: string } {
   };
 }
 
-function filtersObject(playerName: string | null, filters: MatchFilters): Record<string, unknown> {
+// ─── Matchup Split Parsers (vs_bowl_type / vs_bowl_arm) ─────────────────────
+// Matchup splits are local-only: TigZig has no bowler-attributes data, so we
+// do not fall back to TigZig when a bowl_type or bowl_arm filter is present.
+
+function parseBowlType(raw: string | null): string | null {
+  if (!raw) return null;
+  const normalized = raw.trim().toLowerCase();
+  if (normalized === "pace" || normalized === "spin") return normalized;
+  return null;
+}
+
+function parseBowlArm(raw: string | null): string | null {
+  if (!raw) return null;
+  const normalized = raw.trim().toLowerCase();
+  if (normalized === "left" || normalized === "right") return normalized;
+  return null;
+}
+
+function filtersObject(playerName: string | null, filters: MatchFilters, vsBowlType: string | null = null, vsBowlArm: string | null = null): Record<string, unknown> {
   return {
     player: playerName,
     match_id: filters.matchId,
@@ -242,6 +271,8 @@ function filtersObject(playerName: string | null, filters: MatchFilters): Record
     team: filters.team,
     date_from: filters.dateFrom,
     date_to: filters.dateTo,
+    ...(vsBowlType ? { vs_bowl_type: vsBowlType } : {}),
+    ...(vsBowlArm ? { vs_bowl_arm: vsBowlArm } : {}),
   };
 }
 
@@ -856,12 +887,96 @@ async function aggregateStatsForMatches(supabase: AdminClient, playerName: strin
   return stats;
 }
 
+function emptyMatchupStats(playerName: string): MatchupStatsJSON {
+  return {
+    player: playerName,
+    matches: 0,
+    runs: 0,
+    balls: 0,
+    outs: 0,
+    six_count: 0,
+    average: null,
+    strike_rate: null,
+  };
+}
+
 async function handlePlayerStats(supabase: AdminClient, playerName: string, url: URL): Promise<Response> {
   const parsed = parseMatchFilters(url);
   if ("error" in parsed) return errorResponse(parsed.error, 400);
   const lastN = parseLastN(url.searchParams.get("last_n"));
   const lastNRaw = url.searchParams.get("last_n");
   if (lastNRaw && !lastN) return errorResponse("last_n must be a positive integer between 1 and 100", 400);
+
+  // Matchup split filters: vs_bowl_type (pace/spin) and vs_bowl_arm (left/right)
+  const vsBowlTypeRaw = url.searchParams.get("vs_bowl_type");
+  const vsBowlArmRaw = url.searchParams.get("vs_bowl_arm");
+  const vsBowlType = parseBowlType(vsBowlTypeRaw);
+  const vsBowlArm = parseBowlArm(vsBowlArmRaw);
+  if (vsBowlTypeRaw && !vsBowlType) return errorResponse("vs_bowl_type must be 'pace' or 'spin'", 400);
+  if (vsBowlArmRaw && !vsBowlArm) return errorResponse("vs_bowl_arm must be 'left' or 'right'", 400);
+  const hasMatchupFilter = Boolean(vsBowlType || vsBowlArm);
+
+  // Matchup splits are local-only (TigZig has no bowler attributes).
+  // When a matchup filter is present, we call the player_matchup_stats RPC and
+  // skip the TigZig fallback entirely.
+  if (hasMatchupFilter) {
+    // last_n + matchup: first get N most recent matches, then aggregate for those
+    if (lastN) {
+      const { data: matchRows, error: matchErr } = await supabase.rpc("player_matches", { p_name: playerName, p_match_id: parsed.matchId, p_format: parsed.format, p_season: parsed.season, p_team: parsed.team, p_date_from: parsed.dateFrom, p_date_to: parsed.dateTo });
+      if (matchErr) console.warn("Local player matches unavailable", matchErr.message);
+      const localRows = (matchErr ? [] : matchRows ?? []) as unknown[];
+      // No TigZig fallback for matchup queries — local matches only
+      const allMatches = mergeRemoteMatches(localRows, []);
+      const recentMatches = applyLastN(allMatches, lastN);
+      const recentIds = extractMatchIds(recentMatches);
+
+      if (recentIds.length === 0) {
+        return json({ filters: filtersObject(playerName, parsed, vsBowlType, vsBowlArm), stats: emptyMatchupStats(playerName), last_n: lastN, matches_count: 0, matchup_split: true });
+      }
+
+      // Aggregate matchup stats for each of the N match_ids and sum them
+      let combined = emptyMatchupStats(playerName);
+      for (const mid of recentIds) {
+        const { data: row, error } = await supabase.rpc("player_matchup_stats", {
+          p_name: playerName,
+          p_vs_bowl_type: vsBowlType,
+          p_vs_bowl_arm: vsBowlArm,
+          p_match_id: mid,
+          p_format: parsed.format,
+          p_season: parsed.season,
+          p_team: parsed.team,
+          p_date_from: parsed.dateFrom,
+          p_date_to: parsed.dateTo,
+        });
+        if (error || !data || !(data as unknown[]).length) continue;
+        const r = (data as unknown[])[0] as MatchupStatsJSON;
+        combined.matches += r.matches ?? 0;
+        combined.runs += r.runs ?? 0;
+        combined.balls += r.balls ?? 0;
+        combined.outs += r.outs ?? 0;
+        combined.six_count += r.six_count ?? 0;
+      }
+      combined.average = combined.outs > 0 ? Number((combined.runs / combined.outs).toFixed(2)) : null;
+      combined.strike_rate = combined.balls > 0 ? Number((combined.runs * 100 / combined.balls).toFixed(2)) : null;
+      return json({ filters: filtersObject(playerName, parsed, vsBowlType, vsBowlArm), stats: combined, last_n: lastN, matches_count: recentIds.length, matchup_split: true });
+    }
+
+    // Matchup without last_n: single RPC call across all matching matches
+    const { data, error } = await supabase.rpc("player_matchup_stats", {
+      p_name: playerName,
+      p_vs_bowl_type: vsBowlType,
+      p_vs_bowl_arm: vsBowlArm,
+      p_match_id: parsed.matchId,
+      p_format: parsed.format,
+      p_season: parsed.season,
+      p_team: parsed.team,
+      p_date_from: parsed.dateFrom,
+      p_date_to: parsed.dateTo,
+    });
+    if (error) console.warn("Matchup stats RPC failed", error.message);
+    const stats: MatchupStatsJSON = (error || !data || !(data as unknown[]).length) ? emptyMatchupStats(playerName) : (data as unknown[])[0] as MatchupStatsJSON;
+    return json({ filters: filtersObject(playerName, parsed, vsBowlType, vsBowlArm), stats, matchup_split: true });
+  }
 
   // If last_n is specified, we need to:
   // 1. Get the player's N most recent matches (date descending)
