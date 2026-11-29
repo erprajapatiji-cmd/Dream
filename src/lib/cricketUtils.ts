@@ -179,3 +179,26 @@ export function mergeRemoteMatches(local: unknown[], remoteRows: TigzigRow[]): M
   }
   return [...merged.values()].sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
 }
+
+// ─── last_n Helper ──────────────────────────────────────────────────────────
+// Returns the N most recent matches (date descending) from a sorted list.
+// mergeRemoteMatches already sorts by date descending, so this is a simple slice.
+
+export function applyLastN(matches: MatchJSON[], lastN: number | null): MatchJSON[] {
+  if (!lastN || lastN <= 0) return matches;
+  return matches.slice(0, lastN);
+}
+
+// Parse and validate the last_n query parameter.
+// Returns null if absent or invalid, or a positive integer (1-100).
+export function parseLastN(raw: string | null): number | null {
+  if (!raw) return null;
+  const n = Number.parseInt(raw, 10);
+  if (!Number.isInteger(n) || n < 1 || n > 100) return null;
+  return n;
+}
+
+// Extract match_ids from a list of matches (for passing to stats aggregation).
+export function extractMatchIds(matches: MatchJSON[]): string[] {
+  return matches.map((m) => m.match_id);
+}

@@ -358,3 +358,90 @@ describe("security — input length limits", () => {
     expect(truncated.length).toBe(100);
   });
 });
+
+// ─── 8. last_n parameter ────────────────────────────────────────────────────
+
+import { parseLastN, applyLastN, extractMatchIds } from "@/lib/cricketUtils";
+
+describe("last_n parameter", () => {
+  it("parseLastN returns null for absent value", () => {
+    expect(parseLastN(null)).toBeNull();
+    expect(parseLastN("")).toBeNull();
+  });
+
+  it("parseLastN returns integer for valid values", () => {
+    expect(parseLastN("1")).toBe(1);
+    expect(parseLastN("10")).toBe(10);
+    expect(parseLastN("50")).toBe(50);
+  });
+
+  it("parseLastN returns null for zero or negative", () => {
+    expect(parseLastN("0")).toBeNull();
+    expect(parseLastN("-5")).toBeNull();
+  });
+
+  it("parseLastN returns null for values above 100", () => {
+    expect(parseLastN("101")).toBeNull();
+    expect(parseLastN("1000")).toBeNull();
+  });
+
+  it("parseLastN returns null for non-numeric", () => {
+    expect(parseLastN("abc")).toBeNull();
+    expect(parseLastN("five")).toBeNull();
+  });
+
+  it("applyLastN returns first N matches when N is specified", () => {
+    const matches: MatchJSON[] = [
+      { id: "1", match_id: "m1", match_format: "T20", season: "2025", city: null, date: "2025-06-15", team1: "A", team2: "B", toss_winner: null, toss_decision: null, result: null, result_margin: null, player_of_match: null, venue: null, umpire1: null, umpire2: null, created_at: null },
+      { id: "2", match_id: "m2", match_format: "T20", season: "2025", city: null, date: "2025-06-10", team1: "A", team2: "B", toss_winner: null, toss_decision: null, result: null, result_margin: null, player_of_match: null, venue: null, umpire1: null, umpire2: null, created_at: null },
+      { id: "3", match_id: "m3", match_format: "T20", season: "2025", city: null, date: "2025-06-05", team1: "A", team2: "B", toss_winner: null, toss_decision: null, result: null, result_margin: null, player_of_match: null, venue: null, umpire1: null, umpire2: null, created_at: null },
+    ];
+    const result = applyLastN(matches, 2);
+    expect(result).toHaveLength(2);
+    expect(result[0].match_id).toBe("m1");
+    expect(result[1].match_id).toBe("m2");
+  });
+
+  it("applyLastN returns all matches when N exceeds total", () => {
+    const matches: MatchJSON[] = [
+      { id: "1", match_id: "m1", match_format: "T20", season: "2025", city: null, date: "2025-06-15", team1: "A", team2: "B", toss_winner: null, toss_decision: null, result: null, result_margin: null, player_of_match: null, venue: null, umpire1: null, umpire2: null, created_at: null },
+    ];
+    expect(applyLastN(matches, 10)).toHaveLength(1);
+  });
+
+  it("applyLastN returns all matches when N is null", () => {
+    const matches: MatchJSON[] = [
+      { id: "1", match_id: "m1", match_format: "T20", season: "2025", city: null, date: "2025-06-15", team1: "A", team2: "B", toss_winner: null, toss_decision: null, result: null, result_margin: null, player_of_match: null, venue: null, umpire1: null, umpire2: null, created_at: null },
+    ];
+    expect(applyLastN(matches, null)).toHaveLength(1);
+  });
+
+  it("applyLastN with N=0 returns all matches", () => {
+    const matches: MatchJSON[] = [
+      { id: "1", match_id: "m1", match_format: "T20", season: "2025", city: null, date: "2025-06-15", team1: "A", team2: "B", toss_winner: null, toss_decision: null, result: null, result_margin: null, player_of_match: null, venue: null, umpire1: null, umpire2: null, created_at: null },
+    ];
+    expect(applyLastN(matches, 0)).toHaveLength(1);
+  });
+
+  it("extractMatchIds returns match_ids in order", () => {
+    const matches: MatchJSON[] = [
+      { id: "1", match_id: "a", match_format: "T20", season: null, city: null, date: null, team1: null, team2: null, toss_winner: null, toss_decision: null, result: null, result_margin: null, player_of_match: null, venue: null, umpire1: null, umpire2: null, created_at: null },
+      { id: "2", match_id: "b", match_format: "T20", season: null, city: null, date: null, team1: null, team2: null, toss_winner: null, toss_decision: null, result: null, result_margin: null, player_of_match: null, venue: null, umpire1: null, umpire2: null, created_at: null },
+    ];
+    const ids = extractMatchIds(matches);
+    expect(ids).toEqual(["a", "b"]);
+  });
+
+  it("last_n works with combined filters (simulated)", () => {
+    const matches: MatchJSON[] = [
+      { id: "1", match_id: "m1", match_format: "T20", season: "2025", city: null, date: "2025-06-15", team1: "India", team2: "Australia", toss_winner: null, toss_decision: null, result: null, result_margin: null, player_of_match: null, venue: null, umpire1: null, umpire2: null, created_at: null },
+      { id: "2", match_id: "m2", match_format: "T20", season: "2025", city: null, date: "2025-06-10", team1: "India", team2: "Australia", toss_winner: null, toss_decision: null, result: null, result_margin: null, player_of_match: null, venue: null, umpire1: null, umpire2: null, created_at: null },
+      { id: "3", match_id: "m3", match_format: "ODI", season: "2025", city: null, date: "2025-06-05", team1: "India", team2: "Australia", toss_winner: null, toss_decision: null, result: null, result_margin: null, player_of_match: null, venue: null, umpire1: null, umpire2: null, created_at: null },
+    ];
+    // Simulate format=T20 filter already applied, then last_n=1
+    const t20Matches = matches.filter((m) => m.match_format === "T20");
+    const result = applyLastN(t20Matches, 1);
+    expect(result).toHaveLength(1);
+    expect(result[0].match_id).toBe("m1");
+  });
+});

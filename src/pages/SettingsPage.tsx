@@ -196,7 +196,15 @@ GET ${apiUrl}/matches/:matchId/innings/:inningsNo/balls
 GET ${apiUrl}/matches/:matchId/balls
 GET ${apiUrl}/players/:playerName/matches
 GET ${apiUrl}/players/:playerName/stats
-GET ${apiUrl}/players/:playerName/matches/:matchId/balls`}
+GET ${apiUrl}/players/:playerName/matches/:matchId/balls
+
+# Head-to-head (player vs team):
+GET ${apiUrl}/players/V Kohli/stats?team=Australia
+
+# Recent form (last N matches, combinable with format/season):
+GET ${apiUrl}/players/V Kohli/stats?last_n=10
+GET ${apiUrl}/players/V Kohli/stats?last_n=10&format=T20
+GET ${apiUrl}/players/V Kohli/matches?last_n=10`}
           </pre>
           <p className="mt-3 text-xs text-amber-300/80">Keep the key on a server or secure app configuration. Do not put it in a public website URL or expose it in browser code.</p>
         </div>

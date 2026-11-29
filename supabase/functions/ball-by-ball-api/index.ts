@@ -550,6 +550,24 @@ function latestDateFromRows(rows: unknown[]): string | null {
   return dates.at(-1) ?? null;
 }
 
+// ─── last_n helpers ─────────────────────────────────────────────────────────
+
+function parseLastN(raw: string | null): number | null {
+  if (!raw) return null;
+  const n = Number.parseInt(raw, 10);
+  if (!Number.isInteger(n) || n < 1 || n > 100) return null;
+  return n;
+}
+
+function applyLastN(matches: MatchJSON[], lastN: number | null): MatchJSON[] {
+  if (!lastN || lastN <= 0) return matches;
+  return matches.slice(0, lastN);
+}
+
+function extractMatchIds(matches: MatchJSON[]): string[] {
+  return matches.map((m) => m.match_id);
+}
+
 // ─── Handlers ───────────────────────────────────────────────────────────────
 
 async function handleMatches(supabase: AdminClient, url: URL): Promise<Response> {
@@ -729,9 +747,146 @@ function mergeRemoteStats(local: PlayerStatsJSON, remote: TigzigRow | undefined)
   };
 }
 
+// Aggregate stats for a specific set of match_ids (used by last_n stats).
+// Fetches balls from local DB for those match_ids and aggregates batting/bowling.
+async function aggregateStatsForMatches(supabase: AdminClient, playerName: string, matchIds: string[]): Promise<PlayerStatsJSON> {
+  const nameLower = playerName.toLowerCase();
+  const stats = emptyPlayerStats(playerName);
+  if (matchIds.length === 0) return stats;
+
+  // Resolve match_ids (text) → internal uuids
+  const { data: matchRows, error: matchErr } = await supabase
+    .from("matches")
+    .select("id, match_id")
+    .in("match_id", matchIds);
+  if (matchErr || !matchRows || matchRows.length === 0) return stats;
+
+  const uuids = matchRows.map((r) => r.id);
+  const matchIdSet = new Set(matchIds);
+
+  // Fetch all balls for these matches from local DB
+  // Process in batches to avoid URL length limits
+  const BATCH_SIZE = 200;
+  for (let i = 0; i < uuids.length; i += BATCH_SIZE) {
+    const batch = uuids.slice(i, i + BATCH_SIZE);
+    const { data: balls, error: ballErr } = await supabase
+      .from("ball_by_balls")
+      .select("batter, bowler, non_striker, runs_batter, runs_extra, runs_total, is_wicket, wicket_type, player_out")
+      .in("match_id", batch);
+    if (ballErr || !balls) continue;
+
+    for (const ball of balls) {
+      const isBatter = ball.batter?.toLowerCase() === nameLower;
+      const isBowler = ball.bowler?.toLowerCase() === nameLower;
+      const isOut = ball.player_out?.toLowerCase() === nameLower;
+      if (!isBatter && !isBowler && !isOut) continue;
+
+      if (isBatter) {
+        stats.batting.runs += ball.runs_batter ?? 0;
+        stats.batting.balls += 1;
+        if (ball.runs_batter === 6) stats.batting.six_count += 1;
+      }
+      if (isOut) {
+        stats.batting.outs += 1;
+      }
+      if (isBowler) {
+        stats.bowling.runs_conceded += (ball.runs_batter ?? 0) + (ball.runs_extra ?? 0);
+        stats.bowling.balls += 1;
+        if (ball.is_wicket && ball.wicket_type) {
+          stats.bowling.wickets += 1;
+        }
+      }
+    }
+  }
+
+  stats.matches = matchRows.length;
+  // Compute derived metrics
+  if (stats.batting.outs > 0) {
+    stats.batting.average = Number((stats.batting.runs / stats.batting.outs).toFixed(2));
+  }
+  if (stats.batting.balls > 0) {
+    stats.batting.strike_rate = Number((stats.batting.runs * 100 / stats.batting.balls).toFixed(2));
+  }
+  if (stats.bowling.balls > 0) {
+    stats.bowling.economy = Number((stats.bowling.runs_conceded * 6 / stats.bowling.balls).toFixed(2));
+  }
+  if (stats.bowling.wickets > 0) {
+    stats.bowling.average = Number((stats.bowling.runs_conceded / stats.bowling.wickets).toFixed(2));
+  }
+
+  // Also fetch from TigZig for any match_ids not in local DB
+  // Build SQL to aggregate for the specific match_ids
+  const localIds = new Set(matchRows.map((r) => r.match_id));
+  const missingIds = matchIds.filter((id) => !localIds.has(id));
+
+  if (missingIds.length > 0) {
+    const idList = missingIds.map((id) => sqlText(id)).join(", ");
+    const nameLowerSql = sqlText(nameLower);
+    const sql = `SELECT count(DISTINCT b.match_id) AS matches, COALESCE(sum(CASE WHEN lower(b.striker) = ${nameLowerSql} THEN b.runs_off_bat ELSE 0 END), 0) AS runs, count(*) FILTER (WHERE lower(b.striker) = ${nameLowerSql}) AS balls, count(*) FILTER (WHERE lower(b.player_dismissed) = ${nameLowerSql}) AS outs, count(*) FILTER (WHERE lower(b.striker) = ${nameLowerSql} AND b.runs_off_bat = 6) AS six_count, COALESCE(sum(CASE WHEN lower(b.bowler) = ${nameLowerSql} THEN b.runs_off_bat + COALESCE(b.extras, 0) ELSE 0 END), 0) AS runs_conceded, count(*) FILTER (WHERE lower(b.bowler) = ${nameLowerSql}) AS bowling_balls, count(*) FILTER (WHERE lower(b.bowler) = ${nameLowerSql} AND b.wicket_type IS NOT NULL) AS wickets FROM ball_by_ball b WHERE b.match_id::text IN (${idList}) AND (lower(b.striker) = ${nameLowerSql} OR lower(b.non_striker) = ${nameLowerSql} OR lower(b.bowler) = ${nameLowerSql} OR lower(b.player_dismissed) = ${nameLowerSql})`;
+    const remoteRows = await fetchTigzigRows(supabase, sql);
+    const remote = remoteRows[0];
+    if (remote) {
+      stats.matches += Number(remote.matches ?? 0);
+      stats.batting.runs += Number(remote.runs ?? 0);
+      stats.batting.balls += Number(remote.balls ?? 0);
+      stats.batting.outs += Number(remote.outs ?? 0);
+      stats.batting.six_count += Number(remote.six_count ?? 0);
+      stats.bowling.runs_conceded += Number(remote.runs_conceded ?? 0);
+      stats.bowling.balls += Number(remote.bowling_balls ?? 0);
+      stats.bowling.wickets += Number(remote.wickets ?? 0);
+
+      // Recompute derived metrics
+      if (stats.batting.outs > 0) {
+        stats.batting.average = Number((stats.batting.runs / stats.batting.outs).toFixed(2));
+      }
+      if (stats.batting.balls > 0) {
+        stats.batting.strike_rate = Number((stats.batting.runs * 100 / stats.batting.balls).toFixed(2));
+      }
+      if (stats.bowling.balls > 0) {
+        stats.bowling.economy = Number((stats.bowling.runs_conceded * 6 / stats.bowling.balls).toFixed(2));
+      }
+      if (stats.bowling.wickets > 0) {
+        stats.bowling.average = Number((stats.bowling.runs_conceded / stats.bowling.wickets).toFixed(2));
+      }
+    }
+  }
+
+  // Suppress unused variable warning
+  void matchIdSet;
+  return stats;
+}
+
 async function handlePlayerStats(supabase: AdminClient, playerName: string, url: URL): Promise<Response> {
   const parsed = parseMatchFilters(url);
   if ("error" in parsed) return errorResponse(parsed.error, 400);
+  const lastN = parseLastN(url.searchParams.get("last_n"));
+  const lastNRaw = url.searchParams.get("last_n");
+  if (lastNRaw && !lastN) return errorResponse("last_n must be a positive integer between 1 and 100", 400);
+
+  // If last_n is specified, we need to:
+  // 1. Get the player's N most recent matches (date descending)
+  // 2. Aggregate stats only for those match_ids
+  if (lastN) {
+    // Step 1: get N most recent matches for the player
+    const { data: matchRows, error: matchErr } = await supabase.rpc("player_matches", { p_name: playerName, p_match_id: parsed.matchId, p_format: parsed.format, p_season: parsed.season, p_team: parsed.team, p_date_from: parsed.dateFrom, p_date_to: parsed.dateTo });
+    if (matchErr) console.warn("Local player matches unavailable", matchErr.message);
+    const localRows = (matchErr ? [] : matchRows ?? []) as unknown[];
+    const latestDate = latestDateFromRows(localRows);
+    const remoteRows = await fetchTigzigRows(supabase, remotePlayerMatchesSql(playerName, parsed, latestDate));
+    const allMatches = mergeRemoteMatches(localRows, remoteRows);
+    const recentMatches = applyLastN(allMatches, lastN);
+    const recentIds = extractMatchIds(recentMatches);
+
+    if (recentIds.length === 0) {
+      return json({ filters: filtersObject(playerName, parsed), stats: emptyPlayerStats(playerName), last_n: lastN, matches_count: 0 });
+    }
+
+    // Step 2: aggregate stats for only these match_ids using the local DB + TigZig
+    const localStats = await aggregateStatsForMatches(supabase, playerName, recentIds);
+    return json({ filters: filtersObject(playerName, parsed), stats: localStats, last_n: lastN, matches_count: recentIds.length });
+  }
+
+  // Default: career stats across all matches
   const { data, error } = await supabase.rpc("player_career_stats", { p_name: playerName, p_match_id: parsed.matchId, p_format: parsed.format, p_season: parsed.season, p_team: parsed.team, p_date_from: parsed.dateFrom, p_date_to: parsed.dateTo });
   if (error) console.warn("Local player stats unavailable", error.message);
   const localStats: PlayerStatsJSON = (error || !data) ? emptyPlayerStats(playerName) : data as PlayerStatsJSON;
@@ -743,12 +898,18 @@ async function handlePlayerStats(supabase: AdminClient, playerName: string, url:
 async function handlePlayerMatches(supabase: AdminClient, playerName: string, url: URL): Promise<Response> {
   const parsed = parseMatchFilters(url);
   if ("error" in parsed) return errorResponse(parsed.error, 400);
+  const lastN = parseLastN(url.searchParams.get("last_n"));
+  const lastNRaw = url.searchParams.get("last_n");
+  if (lastNRaw && !lastN) return errorResponse("last_n must be a positive integer between 1 and 100", 400);
+
   const { data, error } = await supabase.rpc("player_matches", { p_name: playerName, p_match_id: parsed.matchId, p_format: parsed.format, p_season: parsed.season, p_team: parsed.team, p_date_from: parsed.dateFrom, p_date_to: parsed.dateTo });
   if (error) console.warn("Local player matches unavailable", error.message);
   const localRows = (error ? [] : data ?? []) as unknown[];
   const latestDate = latestDateFromRows(localRows);
   const remoteRows = await fetchTigzigRows(supabase, remotePlayerMatchesSql(playerName, parsed, latestDate));
-  return json({ filters: filtersObject(playerName, parsed), matches: mergeRemoteMatches(localRows, remoteRows) });
+  const allMatches = mergeRemoteMatches(localRows, remoteRows);
+  const resultMatches = lastN ? applyLastN(allMatches, lastN) : allMatches;
+  return json({ filters: filtersObject(playerName, parsed), matches: resultMatches, ...(lastN ? { last_n: lastN, total_available: allMatches.length } : {}) });
 }
 
 async function handlePlayerMatchBalls(supabase: AdminClient, playerName: string, matchId: string, url: URL): Promise<Response> {
