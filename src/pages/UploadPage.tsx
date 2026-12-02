@@ -148,6 +148,13 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
       summary.summaryFiles = pairing.summaryFiles.length;
       summary.jsonFiles = pairing.jsonFiles.length;
 
+      // Unsupported files the app could not classify — always tell the user
+      if (pairing.unknownFiles.length > 0) {
+        const names = pairing.unknownFiles.slice(0, 5).map((f) => f.name).join(", ");
+        const more = pairing.unknownFiles.length > 5 ? ` aur ${pairing.unknownFiles.length - 5} aur` : "";
+        warnings.push(`${pairing.unknownFiles.length} file support nahi hui (format samajh nahi aaya): ${names}${more}. Sirf Cricsheet CSV/JSON, paired info+balls files, ya summary CSV (match_id column ke saath) import hoti hain.`);
+      }
+
       // Generate warnings for info-only and ball-only files
       for (const { file, matchId } of pairing.infoOnly) {
         warnings.push(`${file.name} mila, lekin ${matchId}.csv ball-by-ball file nahi mili.`);
@@ -290,7 +297,9 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
 
       if (summary.importedMatches === 0 && summary.importedBalls === 0) {
         const detail = failedFiles.length > 0 ? ` Errors: ${failedFiles.slice(0, 3).join("; ")}` : "";
-        throw new Error(`No ball-by-ball data was saved.${detail}`);
+        throw new Error(
+          `Koi ball-by-ball data save nahi hua. Yeh check karein: (1) File CSV ya JSON hai — ZIP file pehle extract karni padti hai. (2) Cricsheet file mein 'info' ya 'ball' rows hain. (3) Summary CSV mein match_id column hai.${detail}`
+        );
       }
 
       const allNotices: string[] = [...warnings];
@@ -325,18 +334,31 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
   const addFiles = useCallback(async (newFiles: File[]) => {
     setUploadError(null);
 
+    // ZIP files cannot be read — tell the user immediately instead of silently skipping.
+    const zipFiles = newFiles.filter((f) => /\.zip$/i.test(f.name));
+    const nonZip = newFiles.filter((f) => !/\.zip$/i.test(f.name));
+    if (zipFiles.length > 0) {
+      const onlyZip = nonZip.length === 0;
+      setUploadError(
+        onlyZip
+          ? `Aapne ${zipFiles.length} ZIP file select ki hai. ZIP file app mein nahi khul sakti — cricsheet.org se mili ZIP ko pehle extract karein (right-click → Extract All), phir andar wali CSV/JSON files yahan drop karein.`
+          : `${zipFiles.length} ZIP file skip kar di gayi (ZIP support nahi hai — pehle extract karein). Baaki files process ho rahi hain.`
+      );
+    }
+    if (nonZip.length === 0) return;
+
     const seen = seenFilesRef.current;
     const fresh: File[] = [];
     const CHUNK = 500;
-    for (let i = 0; i < newFiles.length; i += CHUNK) {
-      for (const f of newFiles.slice(i, i + CHUNK)) {
+    for (let i = 0; i < nonZip.length; i += CHUNK) {
+      for (const f of nonZip.slice(i, i + CHUNK)) {
         const key = f.name + f.size;
         if (!seen.has(key)) {
           seen.add(key);
           fresh.push(f);
         }
       }
-      if (i + CHUNK < newFiles.length) {
+      if (i + CHUNK < nonZip.length) {
         await new Promise<void>((r) => setTimeout(r, 0));
       }
     }
@@ -384,7 +406,12 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
       if (filtered.length > 0) {
         await addFiles(filtered);
       } else if (allSelected.length > 0) {
-        setUploadError(`No CSV/TSV/TXT files found in the selected folder (${allSelected.length} files were other types).`);
+        const zipCount = allSelected.filter((f) => /\.zip$/i.test(f.name)).length;
+        setUploadError(
+          zipCount > 0
+            ? `Selected folder mein ${zipCount} ZIP file mili par koi CSV/JSON nahi. ZIP app mein nahi khul sakti — pehle extract karein (right-click → Extract All), phir andar wali CSV/JSON files select karein.`
+            : `Selected folder mein koi CSV/TSV/TXT/JSON file nahi mili (${allSelected.length} files dusre type ki thin).`
+        );
       }
     } else {
       await addFiles(allSelected);
@@ -600,6 +627,7 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
               <li><span className="text-slate-200 font-medium">Combined Cricsheet CSV</span> — info and ball rows in a single file</li>
               <li><span className="text-slate-200 font-medium">Cricsheet JSON</span> — <code className="text-blue-300">.json</code> match files</li>
               <li><span className="text-slate-200 font-medium">Summary CSV</span> — match summary rows are upserted into the matches table</li>
+              <li className="flex items-start gap-2 text-amber-300/90"><AlertTriangle size={16} className="mt-0.5 shrink-0" /><span><span className="font-medium">ZIP file support nahi hai</span> — cricsheet.org ya GitHub se mili ZIP ko pehle extract karein, phir andar wali CSV/JSON files upload karein</span></li>
             </ul>
           </div>
         </>
