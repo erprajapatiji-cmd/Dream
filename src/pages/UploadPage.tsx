@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
-import { Upload, CheckCircle, AlertCircle, Loader2, ArrowLeft, Database, FilePlus2, FolderOpen, Info, AlertTriangle } from "lucide-react";
+import { Upload, CheckCircle, AlertCircle, Loader2, ArrowLeft, Database, FilePlus2, FolderOpen, Info, AlertTriangle, History } from "lucide-react";
 import { parseCSVStream, parseCSV, normalizeHeader } from "@/lib/csv";
 import { importMatchesBatch, importBallsBatch } from "@/lib/csvImport";
 import { parseCricsheetJson, type ParsedCricsheetMatch } from "@/lib/cricsheetJson";
@@ -13,6 +13,7 @@ import {
   resetUpload,
   useUploadProgress,
 } from "@/lib/uploadProgress";
+import { getUploadHistory, recordImportResult, clearUploadHistory, type UploadHistoryEntry } from "@/lib/uploadHistory";
 
 interface UploadPageProps {
   onNavigate: (page: string, params?: Record<string, string>) => void;
@@ -39,6 +40,11 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
   const folderInputRef = useRef<HTMLInputElement>(null);
 
   const { importing, progress, result, error } = useUploadProgress();
+  const [history, setHistory] = useState<UploadHistoryEntry[]>(() => getUploadHistory());
+
+  const refreshHistory = useCallback(() => {
+    setHistory(getUploadHistory());
+  }, []);
 
   const importingRef = useRef(importing);
   useEffect(() => {
@@ -321,15 +327,20 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
         filesProcessed: selectedFiles.length,
       });
       setImportedFileCount((n) => n + selectedFiles.length);
+      recordImportResult(selectedFiles.map((f) => f.name), summary, null);
+      refreshHistory();
     } catch (err) {
       console.error("CSV import failed", err);
       const msg = err instanceof Error && err.message ? err.message : "Could not import the selected CSV files.";
-      setUploadError(msg.includes("Import service returned") ? `Backend error: ${msg}` : msg);
+      const finalMsg = msg.includes("Import service returned") ? `Backend error: ${msg}` : msg;
+      setUploadError(finalMsg);
+      recordImportResult(selectedFiles.map((f) => f.name), summary.importedMatches > 0 || summary.importedBalls > 0 ? { ...summary, filesProcessed: selectedFiles.length } : null, finalMsg);
+      refreshHistory();
     } finally {
       setUploadImporting(false);
       setUploadProgress(null);
     }
-  }, [streamImport, importCricsheetMatch, importInfoFile, importSummaryFile, setProgress]);
+  }, [streamImport, importCricsheetMatch, importInfoFile, importSummaryFile, setProgress, refreshHistory]);
 
   const addFiles = useCallback(async (newFiles: File[]) => {
     setUploadError(null);
@@ -424,6 +435,11 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
     resetUpload();
     if (inputRef.current) inputRef.current.value = "";
     if (folderInputRef.current) folderInputRef.current.value = "";
+  };
+
+  const handleClearHistory = () => {
+    clearUploadHistory();
+    refreshHistory();
   };
 
   return (
@@ -614,6 +630,62 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
             <div className="mt-4 flex items-start gap-3 rounded-lg border border-red-500/30 bg-red-500/10 p-4">
               <AlertCircle className="mt-0.5 shrink-0 text-red-400" size={20} />
               <p className="text-sm text-red-300">{error}</p>
+            </div>
+          )}
+
+          {history.length > 0 && (
+            <div className="mt-6 rounded-xl border border-slate-800 bg-slate-900/60 p-5">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 text-slate-300">
+                  <History size={16} className="text-blue-400" />
+                  <h3 className="text-sm font-semibold">Recent Uploads ({history.length})</h3>
+                </div>
+                <button
+                  onClick={handleClearHistory}
+                  className="text-xs text-slate-500 hover:text-slate-300 transition-colors"
+                >
+                  Clear History
+                </button>
+              </div>
+              <ul className="mt-3 divide-y divide-slate-800/60">
+                {history.slice(0, 10).map((entry) => (
+                  <li key={entry.id} className="flex items-start justify-between gap-3 py-2.5">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${
+                            entry.status === "success"
+                              ? "bg-emerald-500/15 text-emerald-300"
+                              : entry.status === "partial"
+                                ? "bg-amber-500/15 text-amber-300"
+                                : "bg-red-500/15 text-red-300"
+                          }`}
+                        >
+                          {entry.status === "success" ? <CheckCircle size={12} /> : entry.status === "partial" ? <AlertTriangle size={12} /> : <AlertCircle size={12} />}
+                          {entry.status === "success" ? "Success" : entry.status === "partial" ? "Partial" : "Failed"}
+                        </span>
+                        <span className="text-xs text-slate-500">
+                          {new Date(entry.startedAt).toLocaleString()} · {entry.fileCount} file{entry.fileCount !== 1 ? "s" : ""}
+                        </span>
+                      </div>
+                      <p className="mt-1 truncate text-sm text-slate-300">
+                        {entry.fileNames.length > 0 ? entry.fileNames.join(", ") : "—"}
+                        {entry.fileCount > entry.fileNames.length ? ` +${entry.fileCount - entry.fileNames.length} more` : ""}
+                      </p>
+                      {(entry.matches > 0 || entry.balls > 0) && (
+                        <p className="mt-0.5 text-xs text-slate-500">
+                          {entry.matches.toLocaleString()} matches · {entry.balls.toLocaleString()} balls saved
+                          {entry.failedFiles > 0 ? ` · ${entry.failedFiles} failed` : ""}
+                          {entry.skippedFiles > 0 ? ` · ${entry.skippedFiles} skipped` : ""}
+                        </p>
+                      )}
+                      {entry.errorMessage && (
+                        <p className="mt-0.5 line-clamp-2 text-xs text-amber-300/80">{entry.errorMessage}</p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 
