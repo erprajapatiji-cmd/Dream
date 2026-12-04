@@ -27,6 +27,9 @@ interface ProgressState {
   total: number;
   current: number;
   committedRows: number;
+  fileCurrent?: number;
+  fileTotal?: number;
+  fileName?: string;
   batchSize?: number;
   rowsSent?: number;
   retries?: number;
@@ -58,10 +61,21 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
   }, []);
 
   const setProgress = useCallback((state: ProgressState) => {
-    setUploadProgress({ total: state.total, current: state.current, phase: state.phase, committedRows: state.committedRows, batchSize: state.batchSize, rowsSent: state.rowsSent, retries: state.retries });
+    setUploadProgress({
+      total: state.total,
+      current: state.current,
+      phase: state.phase,
+      committedRows: state.committedRows,
+      fileCurrent: state.fileCurrent,
+      fileTotal: state.fileTotal,
+      fileName: state.fileName,
+      batchSize: state.batchSize,
+      rowsSent: state.rowsSent,
+      retries: state.retries,
+    });
   }, []);
 
-  const streamImport = useCallback(async (f: File, matchId: string, basePhase: string): Promise<{ matches: number; innings: number; balls: number }> => {
+  const streamImport = useCallback(async (f: File, matchId: string, basePhase: string, fileProgress?: { current: number; total: number }): Promise<{ matches: number; innings: number; balls: number }> => {
     let totalRows = Math.max(1, Math.floor(f.size / 80));
     let processed = 0;
     let committedRows = 0;
@@ -71,7 +85,7 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
     let determinedTotal = false;
     let useRowMatchId = false;
 
-    setProgress({ total: totalRows, current: 0, phase: `${basePhase} — reading ${f.name}...`, committedRows: 0 });
+    setProgress({ total: totalRows, current: 0, phase: `${basePhase} — reading ${f.name}...`, committedRows: 0, fileCurrent: fileProgress?.current, fileTotal: fileProgress?.total, fileName: f.name });
 
     for await (const batch of parseCSVStream(f)) {
       if (batch.rows.length === 0 && batch.headers.length === 0) continue;
@@ -89,7 +103,7 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
       }
 
       const res = await importBallsBatch(batch.rows, (c) => {
-        setProgress({ total: totalRows, current: processed + batch.rows.length, phase: `${basePhase} — saving rows from ${f.name}...`, committedRows: committedRows + c });
+        setProgress({ total: totalRows, current: processed + batch.rows.length, phase: `${basePhase} — saving rows from ${f.name}...`, committedRows: committedRows + c, fileCurrent: fileProgress?.current, fileTotal: fileProgress?.total, fileName: f.name });
       }, useRowMatchId ? undefined : matchId);
       // Update with batch metrics after each batch completes
       processed += batch.rows.length;
@@ -98,19 +112,19 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
       ballsCount += res.balls;
       committedRows += res.committed;
 
-      setProgress({ total: totalRows, current: processed, phase: `${basePhase} — saving rows from ${f.name}...`, committedRows });
+      setProgress({ total: totalRows, current: processed, phase: `${basePhase} — saving rows from ${f.name}...`, committedRows, fileCurrent: fileProgress?.current, fileTotal: fileProgress?.total, fileName: f.name });
     }
 
     return { matches: matchesCount, innings: inningsCount, balls: ballsCount };
   }, [setProgress]);
 
-  const importCricsheetMatch = useCallback(async (fileName: string, parsed: ParsedCricsheetMatch, matchId: string): Promise<{ matches: number; innings: number; balls: number }> => {
+  const importCricsheetMatch = useCallback(async (fileName: string, parsed: ParsedCricsheetMatch, matchId: string, fileProgress?: { current: number; total: number }): Promise<{ matches: number; innings: number; balls: number }> => {
     if (parsed.deliveries.length === 0) return { matches: 0, innings: 0, balls: 0 };
-    setProgress({ total: parsed.deliveries.length, current: 0, phase: `Saving match details from ${fileName}...`, committedRows: 0 });
+    setProgress({ total: parsed.deliveries.length, current: 0, phase: `Saving match details from ${fileName}...`, committedRows: 0, fileCurrent: fileProgress?.current, fileTotal: fileProgress?.total, fileName });
     const matches = await importMatchesBatch([parsed.matchRow]);
 
     const res = await importBallsBatch(parsed.deliveries, (c) => {
-      setProgress({ total: parsed.deliveries.length, current: c, phase: `Saving ball-by-ball rows from ${fileName}...`, committedRows: c });
+      setProgress({ total: parsed.deliveries.length, current: c, phase: `Saving ball-by-ball rows from ${fileName}...`, committedRows: c, fileCurrent: fileProgress?.current, fileTotal: fileProgress?.total, fileName });
     }, matchId);
 
     return { matches, innings: res.innings, balls: res.balls };
@@ -177,11 +191,13 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
       let completedUnits = 0;
 
       const tickProgress = (phase: string, committed: number) => {
-        setProgress({ total: totalUnits, current: completedUnits, phase, committedRows: committed });
+        setProgress({ total: totalUnits, current: completedUnits, phase, committedRows: committed, fileCurrent: completedUnits, fileTotal: totalUnits });
       };
 
       // Phase 2: Process paired groups sequentially (CONCURRENCY=1 to avoid parallel large requests)
       const processPair = async (group: { matchId: string; info?: File; balls?: File; summary?: File; combined?: File; json?: File }) => {
+        const fileProgress = { current: completedUnits + 1, total: totalUnits };
+        setProgress({ total: totalUnits, current: completedUnits, phase: `Preparing file ${fileProgress.current}/${fileProgress.total}...`, committedRows: summary.importedBalls, fileCurrent: fileProgress.current, fileTotal: fileProgress.total, fileName: group.balls?.name ?? group.info?.name ?? group.summary?.name });
         try {
           if (group.info) {
             await importInfoFile(group.info, group.matchId);
@@ -201,13 +217,13 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
             if (normalizeHeader(headers[0]) === "ball") {
               // Cricsheet separate ball file — parse and import as cricsheet match
               const parsed = parseCricsheetCsv(await group.balls.text(), group.matchId);
-              const counts = await importCricsheetMatch(group.balls.name, parsed, group.matchId);
+              const counts = await importCricsheetMatch(group.balls.name, parsed, group.matchId, fileProgress);
               summary.importedInnings += counts.innings;
               summary.importedBalls += counts.balls;
               if (counts.matches > 0) summary.importedMatches += counts.matches;
             } else {
               // Tabular ball file — stream import
-              const counts = await streamImport(group.balls, group.matchId, `Paired import ${group.matchId}`);
+              const counts = await streamImport(group.balls, group.matchId, `Paired import ${group.matchId}`, fileProgress);
               summary.importedMatches += counts.matches;
               summary.importedInnings += counts.innings;
               summary.importedBalls += counts.balls;
@@ -230,10 +246,12 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
 
       // Phase 3: Process combined cricsheet CSV files
       const processCombined = async (file: File) => {
+        const fileProgress = { current: completedUnits + 1, total: totalUnits };
+        setProgress({ total: totalUnits, current: completedUnits, phase: `Preparing file ${fileProgress.current}/${fileProgress.total}...`, committedRows: summary.importedBalls, fileCurrent: fileProgress.current, fileTotal: fileProgress.total, fileName: file.name });
         try {
           const matchId = file.name.replace(/\.csv$/i, "");
           const parsed = parseCricsheetCsv(await file.text(), matchId);
-          const counts = await importCricsheetMatch(file.name, parsed, matchId);
+          const counts = await importCricsheetMatch(file.name, parsed, matchId, fileProgress);
           summary.importedMatches += counts.matches;
           summary.importedInnings += counts.innings;
           summary.importedBalls += counts.balls;
@@ -251,10 +269,12 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
 
       // Phase 4: Process JSON files
       const processJson = async (file: File) => {
+        const fileProgress = { current: completedUnits + 1, total: totalUnits };
+        setProgress({ total: totalUnits, current: completedUnits, phase: `Preparing file ${fileProgress.current}/${fileProgress.total}...`, committedRows: summary.importedBalls, fileCurrent: fileProgress.current, fileTotal: totalUnits, fileName: file.name });
         try {
           const matchId = file.name.replace(/\.json$/i, "");
           const parsed = parseCricsheetJson(await file.text(), matchId);
-          const counts = await importCricsheetMatch(file.name, parsed, matchId);
+          const counts = await importCricsheetMatch(file.name, parsed, matchId, fileProgress);
           summary.importedMatches += counts.matches;
           summary.importedInnings += counts.innings;
           summary.importedBalls += counts.balls;
@@ -272,6 +292,8 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
 
       // Phase 5: Process info-only files (save match info without balls)
       const processInfoOnly = async ({ file, matchId }: { file: File; matchId: string }) => {
+        const fileProgress = { current: completedUnits + 1, total: totalUnits };
+        setProgress({ total: totalUnits, current: completedUnits, phase: `Processing file ${fileProgress.current}/${fileProgress.total}...`, committedRows: summary.importedBalls, fileCurrent: fileProgress.current, fileTotal: fileProgress.total, fileName: file.name });
         try {
           const committed = await importInfoFile(file, matchId);
           if (committed > 0) summary.importedMatches += committed;
@@ -528,10 +550,20 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
           {progress && (
             <>
               <p className="mt-4 text-slate-300">{progress.phase}</p>
+              {progress.fileTotal != null && progress.fileCurrent != null && progress.fileTotal > 0 && (
+                <p className="mt-1 text-sm font-medium text-blue-300">
+                  File {progress.fileCurrent.toLocaleString()} of {progress.fileTotal.toLocaleString()} processed
+                </p>
+              )}
+              {progress.fileName && (
+                <p className="mt-1 truncate text-xs text-slate-500" title={progress.fileName}>
+                  Current file: {progress.fileName}
+                </p>
+              )}
               {progress.total > 1 && (
                 <>
                   <p className="mt-1 text-sm text-slate-500">
-                    {progress.current.toLocaleString()} / {progress.total.toLocaleString()} processed
+                    {progress.current.toLocaleString()} / {progress.total.toLocaleString()} rows in current file
                   </p>
                   <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-800">
                     <div

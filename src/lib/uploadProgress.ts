@@ -5,6 +5,9 @@ export interface ImportProgress {
   current: number;
   phase: string;
   committedRows: number;
+  fileCurrent?: number;
+  fileTotal?: number;
+  fileName?: string;
   batchSize?: number;
   rowsSent?: number;
   retries?: number;
