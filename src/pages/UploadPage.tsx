@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
-import { Upload, CheckCircle, AlertCircle, Loader2, ArrowLeft, Database, FilePlus2, FolderOpen, Info, AlertTriangle, History } from "lucide-react";
+import { Upload, CheckCircle, AlertCircle, Loader2, ArrowLeft, Database, FilePlus2, FolderOpen, Info, AlertTriangle, History, Download, RotateCcw, ListFilter } from "lucide-react";
 import { parseCSVStream, parseCSV, normalizeHeader } from "@/lib/csv";
 import { importMatchesBatch, importBallsBatch } from "@/lib/csvImport";
 import { parseCricsheetJson, type ParsedCricsheetMatch } from "@/lib/cricsheetJson";
@@ -44,6 +44,8 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
 
   const { importing, progress, result, error } = useUploadProgress();
   const [history, setHistory] = useState<UploadHistoryEntry[]>(() => getUploadHistory());
+  const [failedFilesForRetry, setFailedFilesForRetry] = useState<File[]>([]);
+  const [showFailedFiles, setShowFailedFiles] = useState(false);
 
   const refreshHistory = useCallback(() => {
     setHistory(getUploadHistory());
@@ -151,10 +153,22 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
     setUploadError(null);
     setUploadResult(null);
     setUploadImporting(true);
+    setFailedFilesForRetry([]);
+    setShowFailedFiles(false);
 
     const summary = emptyImportSummary();
     const warnings: string[] = [];
-    const failedFiles: string[] = [];
+    const failedMessages: string[] = [];
+    const retryFiles: File[] = [];
+    const rememberFailedFiles = (...files: Array<File | undefined>) => {
+      for (const file of files) {
+        if (!file) continue;
+        const key = `${file.name}:${file.size}:${file.lastModified}`;
+        if (!retryFiles.some((item) => `${item.name}:${item.size}:${item.lastModified}` === key)) {
+          retryFiles.push(file);
+        }
+      }
+    };
 
     try {
       // Phase 1: Classify and pair all files
@@ -235,9 +249,10 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
           }
         } catch (err) {
           console.error(`Import failed for pair ${group.matchId}`, err);
+          rememberFailedFiles(group.info, group.balls, group.summary);
           summary.failedFiles += 1;
           const errMsg = err instanceof Error ? err.message : String(err);
-          failedFiles.push(`${group.matchId}: ${errMsg.slice(0, 120)}`);
+          failedMessages.push(`${group.matchId}: ${errMsg.slice(0, 120)}`);
         } finally {
           completedUnits += 1;
           tickProgress(`Processed ${completedUnits}/${totalUnits} groups`, summary.importedBalls);
@@ -258,9 +273,10 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
           if (parsed.deliveries.length === 0) summary.skippedFiles += 1;
         } catch (err) {
           console.error(`Import failed for ${file.name}`, err);
+          rememberFailedFiles(file);
           summary.failedFiles += 1;
           const errMsg = err instanceof Error ? err.message : String(err);
-          failedFiles.push(`${file.name}: ${errMsg.slice(0, 120)}`);
+          failedMessages.push(`${file.name}: ${errMsg.slice(0, 120)}`);
         } finally {
           completedUnits += 1;
           tickProgress(`Processed ${completedUnits}/${totalUnits} files`, summary.importedBalls);
@@ -281,9 +297,10 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
           if (parsed.deliveries.length === 0) summary.skippedFiles += 1;
         } catch (err) {
           console.error(`Import failed for ${file.name}`, err);
+          rememberFailedFiles(file);
           summary.failedFiles += 1;
           const errMsg = err instanceof Error ? err.message : String(err);
-          failedFiles.push(`${file.name}: ${errMsg.slice(0, 120)}`);
+          failedMessages.push(`${file.name}: ${errMsg.slice(0, 120)}`);
         } finally {
           completedUnits += 1;
           tickProgress(`Processed ${completedUnits}/${totalUnits} files`, summary.importedBalls);
@@ -300,9 +317,10 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
           else summary.skippedFiles += 1;
         } catch (err) {
           console.error(`Import failed for ${file.name}`, err);
+          rememberFailedFiles(file);
           summary.failedFiles += 1;
           const errMsg = err instanceof Error ? err.message : String(err);
-          failedFiles.push(`${file.name}: ${errMsg.slice(0, 120)}`);
+          failedMessages.push(`${file.name}: ${errMsg.slice(0, 120)}`);
         } finally {
           completedUnits += 1;
           tickProgress(`Processed ${completedUnits}/${totalUnits} files`, summary.importedBalls);
@@ -324,7 +342,7 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
       }
 
       if (summary.importedMatches === 0 && summary.importedBalls === 0) {
-        const detail = failedFiles.length > 0 ? ` Errors: ${failedFiles.slice(0, 3).join("; ")}` : "";
+        const detail = failedMessages.length > 0 ? ` Errors: ${failedMessages.slice(0, 3).join("; ")}` : "";
         throw new Error(
           `Koi ball-by-ball data save nahi hua. Yeh check karein: (1) File CSV ya JSON hai — ZIP file pehle extract karni padti hai. (2) Cricsheet file mein 'info' ya 'ball' rows hain. (3) Summary CSV mein match_id column hai.${detail}`
         );
@@ -332,7 +350,7 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
 
       const allNotices: string[] = [...warnings];
       if (summary.failedFiles > 0) {
-        allNotices.push(`${summary.failedFiles} file(s) could not be imported: ${failedFiles.slice(0, 5).join("; ")}`);
+        allNotices.push(`${summary.failedFiles} file(s) could not be imported: ${failedMessages.slice(0, 5).join("; ")}`);
       }
       if (summary.skippedFiles > 0) {
         allNotices.push(`${summary.skippedFiles} file(s) were skipped because they have no ball-by-ball data.`);
@@ -342,6 +360,7 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
         setUploadError(historyMessage);
       }
 
+      setFailedFilesForRetry(retryFiles);
       setUploadResult({
         ...summary,
         matches: summary.importedMatches,
@@ -357,6 +376,7 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
       const msg = err instanceof Error && err.message ? err.message : "Could not import the selected CSV files.";
       const finalMsg = msg.includes("Import service returned") ? `Backend error: ${msg}` : msg;
       setUploadError(finalMsg);
+      setFailedFilesForRetry(retryFiles);
       recordImportResult(selectedFiles.map((f) => f.name), summary.importedMatches > 0 || summary.importedBalls > 0 ? { ...summary, filesProcessed: selectedFiles.length } : null, finalMsg);
       refreshHistory();
     } finally {
@@ -456,6 +476,8 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
     seenFilesRef.current = new Set();
     setImportedFileCount(0);
     resetUpload();
+    setFailedFilesForRetry([]);
+    setShowFailedFiles(false);
     if (inputRef.current) inputRef.current.value = "";
     if (folderInputRef.current) folderInputRef.current.value = "";
   };
@@ -463,6 +485,22 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
   const handleClearHistory = () => {
     clearUploadHistory();
     refreshHistory();
+  };
+
+  const handleRetryFailedFiles = () => {
+    if (failedFilesForRetry.length === 0) return;
+    void importFiles(failedFilesForRetry);
+  };
+
+  const handleDownloadFailedFiles = () => {
+    for (const file of failedFilesForRetry) {
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = file.name;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
   };
 
   return (
@@ -526,6 +564,60 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
             <div className="mt-4 flex items-start gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4">
               <AlertTriangle className="mt-0.5 shrink-0 text-amber-400" size={20} />
               <p className="text-sm text-amber-300">{error}</p>
+            </div>
+          )}
+
+          {(result.failedFiles ?? 0) > 0 && (
+            <div className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 p-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2 text-red-200">
+                  <ListFilter size={18} />
+                  <p className="font-semibold">Failed files only</p>
+                  <span className="rounded-full bg-red-500/20 px-2 py-0.5 text-xs text-red-300">{failedFilesForRetry.length} files</span>
+                </div>
+                <button
+                  onClick={() => setShowFailedFiles((visible) => !visible)}
+                  className="text-sm font-medium text-red-200 underline decoration-red-400/50 underline-offset-4 hover:text-white"
+                >
+                  {showFailedFiles ? "Hide list" : "View failed files"}
+                </button>
+              </div>
+
+              {showFailedFiles && (
+                <>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <button
+                      onClick={handleRetryFailedFiles}
+                      disabled={failedFilesForRetry.length === 0}
+                      className="inline-flex items-center gap-2 rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <RotateCcw size={16} />
+                      Retry Failed Files
+                    </button>
+                    <button
+                      onClick={handleDownloadFailedFiles}
+                      disabled={failedFilesForRetry.length === 0}
+                      className="inline-flex items-center gap-2 rounded-lg border border-red-400/30 px-3 py-2 text-sm font-medium text-red-200 transition-colors hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                      <Download size={16} />
+                      Download Failed Files
+                    </button>
+                  </div>
+                  <div className="mt-3 max-h-56 overflow-y-auto rounded-lg border border-red-500/20 bg-slate-950/50 p-3">
+                    {failedFilesForRetry.length > 0 ? (
+                      <ul className="space-y-1 text-xs text-red-200/80">
+                        {failedFilesForRetry.map((file) => (
+                          <li key={`${file.name}:${file.size}:${file.lastModified}`} className="truncate" title={file.name}>
+                            {file.name}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="text-xs text-red-200/70">Retry ke liye original files is page session mein available nahi hain. Files ko dobara select karein.</p>
+                    )}
+                  </div>
+                </>
+              )}
             </div>
           )}
 
