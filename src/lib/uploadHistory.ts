@@ -27,10 +27,17 @@ function safeParse(raw: string | null): UploadHistoryEntry[] {
   try {
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (e): e is UploadHistoryEntry =>
-        e && typeof e === "object" && typeof e.id === "string" && typeof e.startedAt === "string"
-    );
+    return parsed
+      .filter(
+        (e): e is UploadHistoryEntry =>
+          e && typeof e === "object" && typeof e.id === "string" && typeof e.startedAt === "string"
+      )
+      .map((entry) => {
+        const hasFailures = entry.failedFiles > 0 || entry.skippedFiles > 0;
+        if (!hasFailures) return entry;
+        const hasSavedData = entry.matches > 0 || entry.balls > 0;
+        return { ...entry, status: hasSavedData ? "partial" : "failed" };
+      });
   } catch {
     return [];
   }

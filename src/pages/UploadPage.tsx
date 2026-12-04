@@ -315,8 +315,9 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
       if (summary.skippedFiles > 0) {
         allNotices.push(`${summary.skippedFiles} file(s) were skipped because they have no ball-by-ball data.`);
       }
-      if (allNotices.length > 0) {
-        setUploadError(`${allNotices.join(" ")} All other files were saved.`);
+      const historyMessage = allNotices.length > 0 ? `${allNotices.join(" ")} All other files were saved.` : null;
+      if (historyMessage) {
+        setUploadError(historyMessage);
       }
 
       setUploadResult({
@@ -327,7 +328,7 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
         filesProcessed: selectedFiles.length,
       });
       setImportedFileCount((n) => n + selectedFiles.length);
-      recordImportResult(selectedFiles.map((f) => f.name), summary, null);
+      recordImportResult(selectedFiles.map((f) => f.name), summary, historyMessage);
       refreshHistory();
     } catch (err) {
       console.error("CSV import failed", err);
