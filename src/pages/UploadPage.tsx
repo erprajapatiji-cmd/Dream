@@ -1,7 +1,8 @@
 import { useState, useRef, useCallback, useEffect } from "react";
-import { Upload, CheckCircle, AlertCircle, Loader2, ArrowLeft, Database, FilePlus2, FolderOpen, Info, AlertTriangle, History, Download, RotateCcw, ListFilter } from "lucide-react";
+import { Upload, CheckCircle, AlertCircle, Loader2, ArrowLeft, Database, FilePlus2, FolderOpen, Info, AlertTriangle, History, Download, RotateCcw, ListFilter, CloudDownload } from "lucide-react";
 import { parseCSVStream, parseCSV, normalizeHeader } from "@/lib/csv";
 import { importMatchesBatch, importBallsBatch } from "@/lib/csvImport";
+import { HF_DATASETS, HF_MATCH_INFO_FILE, streamHfCsv } from "@/lib/hfSync";
 import { parseCricsheetJson, type ParsedCricsheetMatch } from "@/lib/cricsheetJson";
 import { parseCricsheetCsv, parseCricsheetInfo } from "@/lib/cricsheetCsv";
 import { classifyAndPair, emptyImportSummary, type PairingResult } from "@/lib/filePairing";
@@ -46,6 +47,8 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
   const [history, setHistory] = useState<UploadHistoryEntry[]>(() => getUploadHistory());
   const [failedFilesForRetry, setFailedFilesForRetry] = useState<File[]>([]);
   const [showFailedFiles, setShowFailedFiles] = useState(false);
+  const [hfSyncing, setHfSyncing] = useState<string | null>(null);
+  const [hfProgress, setHfProgress] = useState<{ rows: number; done: boolean; error?: string } | null>(null);
 
   const refreshHistory = useCallback(() => {
     setHistory(getUploadHistory());
@@ -503,6 +506,68 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
     }
   };
 
+  const handleHfSync = useCallback(async (datasetKey: string, label: string) => {
+    if (hfSyncing) return;
+    setHfSyncing(datasetKey);
+    setHfProgress({ rows: 0, done: false });
+    setUploadError(null);
+    setUploadResult(null);
+    setUploadImporting(true);
+    let totalRows = 0;
+    let savedBalls = 0;
+    let savedMatches = 0;
+    try {
+      // Match info first so matches carry full details, not just stubs.
+      await streamHfCsv(HF_MATCH_INFO_FILE, {
+        onMatches: async (rows) => {
+          const committed = await importMatchesBatch(rows);
+          savedMatches += committed;
+        },
+        onBalls: async () => {},
+      }, undefined, 5000);
+
+      await streamHfCsv(datasetKey === "info" ? HF_MATCH_INFO_FILE : `${datasetKey}.csv`, {
+        onMatches: async (rows) => {
+          const committed = await importMatchesBatch(rows);
+          savedMatches += committed;
+        },
+        onBalls: async (rows, matchId) => {
+          const res = await importBallsBatch(rows, undefined, matchId);
+          savedBalls += res.balls;
+          savedMatches += res.matches;
+          totalRows += rows.length;
+          setHfProgress({ rows: totalRows, done: false });
+          setUploadProgress({
+            total: 0, current: totalRows, phase: `Hugging Face: ${label} — ${totalRows.toLocaleString()} rows downloaded`,
+            committedRows: savedBalls, fileName: `${datasetKey}.csv`,
+          });
+        },
+      });
+      setHfProgress({ rows: totalRows, done: true });
+      setUploadResult({
+        pairedGroups: 0, combinedFiles: 0, infoOnlyFiles: 0, ballOnlyFiles: 0,
+        summaryFiles: 0, jsonFiles: 0,
+        importedMatches: savedMatches, importedInnings: 0, importedBalls: savedBalls,
+        failedFiles: 0, skippedFiles: 0, filesProcessed: 0,
+      });
+      setImportedFileCount((n) => n + 1);
+      recordImportResult([`Hugging Face — ${label}`], {
+        importedMatches: savedMatches, importedInnings: 0, importedBalls: savedBalls,
+        failedFiles: 0, skippedFiles: 0, filesProcessed: 1,
+      }, null);
+      refreshHistory();
+    } catch (err) {
+      const msg = err instanceof Error && err.message ? err.message : "Hugging Face sync failed.";
+      setHfProgress({ rows: totalRows, done: true, error: msg });
+      setUploadError(msg);
+    } finally {
+      setHfSyncing(null);
+      setUploadImporting(false);
+      setUploadProgress(null);
+    }
+  }, [hfSyncing, importMatchesBatch, importBallsBatch, refreshHistory]);
+
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
@@ -813,6 +878,44 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
               </ul>
             </div>
           )}
+
+          <div className="mt-6 rounded-xl border border-slate-800 bg-slate-900/40 p-5">
+            <div className="flex items-center gap-2 text-slate-300">
+              <CloudDownload size={16} className="text-sky-400" />
+              <h3 className="text-sm font-semibold">Hugging Face se direct import</h3>
+            </div>
+            <p className="mt-2 text-sm text-slate-400">
+              Daily-updated ball-by-ball data (IPL + international) seedha Hugging Face se stream hota hai — koi file download karne ki zaroorat nahi.
+            </p>
+            {hfProgress && !hfProgress.done && (
+              <div className="mt-3 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-sm text-sky-200">
+                <Loader2 size={14} className="mr-2 inline animate-spin" />
+                {hfProgress.rows.toLocaleString()} rows downloaded... (import background mein ho raha hai)
+              </div>
+            )}
+            {hfProgress?.done && !hfProgress.error && (
+              <div className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">
+                Ho gaya — {hfProgress.rows.toLocaleString()} rows process hui.
+              </div>
+            )}
+            {hfProgress?.error && (
+              <div className="mt-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">{hfProgress.error}</div>
+            )}
+            <div className="mt-3 flex flex-wrap gap-2">
+              {HF_DATASETS.map((ds) => (
+                <button
+                  key={ds.key}
+                  onClick={() => void handleHfSync(ds.key, ds.label)}
+                  disabled={hfSyncing !== null}
+                  title={ds.description}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {hfSyncing === ds.key ? <Loader2 size={14} className="animate-spin" /> : <CloudDownload size={14} />}
+                  {ds.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
           <div className="mt-6 rounded-xl border border-slate-800 bg-slate-900/40 p-5">
             <div className="flex items-center gap-2 text-slate-300">
