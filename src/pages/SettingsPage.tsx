@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { Key, Plus, Trash2, Copy, Check, AlertCircle, Loader2, ArrowLeft, Power, LogOut } from "lucide-react";
+import { Key, Plus, Trash2, Copy, Check, AlertCircle, Loader2, ArrowLeft, Power, LogOut, Zap } from "lucide-react";
 import { listApiKeys, generateApiKey, toggleApiKey, deleteApiKey } from "@/lib/apiKeys";
 import { supabase } from "@/lib/supabase";
 import type { ApiKey } from "@/lib/types";
@@ -109,6 +109,25 @@ export default function SettingsPage({ onNavigate }: SettingsPageProps) {
             New Key
           </button>
         </div>
+
+        {/* Bowler tags shortcut */}
+        <button
+          onClick={() => onNavigate("bowler-tags")}
+          className="mt-6 flex w-full items-center justify-between rounded-xl border border-slate-800 bg-slate-900/60 p-5 text-left transition-colors hover:border-blue-500/40 hover:bg-blue-500/5"
+        >
+          <div className="flex items-center gap-3">
+            <div className="rounded-lg border border-blue-500/30 bg-blue-500/10 p-2">
+              <Zap size={18} className="text-blue-400" />
+            </div>
+            <div>
+              <h2 className="font-semibold text-slate-100">Bowler Tags</h2>
+              <p className="mt-0.5 text-sm text-slate-400">
+                Tag bowlers as pace/spin and left/right arm so matchup splits return data.
+              </p>
+            </div>
+          </div>
+          <span className="text-sm text-slate-400">Manage →</span>
+        </button>
 
         {error && (
           <div className="mt-4 flex items-start gap-3 rounded-lg border border-red-500/30 bg-red-500/10 p-4">

@@ -50,6 +50,14 @@ export interface BallByBall {
   created_at: string;
 }
 
+export interface BowlerAttribute {
+  id: string;
+  name: string;
+  bowl_type: "pace" | "spin" | "unknown";
+  bowl_arm: "left" | "right" | "unknown";
+  updated_at: string;
+}
+
 export interface ApiKey {
   id: string;
   key_hash: string;

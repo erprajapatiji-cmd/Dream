@@ -3,6 +3,7 @@ import MatchesPage from "@/pages/MatchesPage";
 import MatchDetailPage from "@/pages/MatchDetailPage";
 import UploadPage from "@/pages/UploadPage";
 import SettingsPage from "@/pages/SettingsPage";
+import BowlerTagsPage from "@/pages/BowlerTagsPage";
 import LoginPage from "@/pages/LoginPage";
 import { useUploadProgress } from "@/lib/uploadProgress";
 import { supabase } from "@/lib/supabase";
@@ -43,7 +44,7 @@ function App() {
     if (target === "match" && params?.id) {
       setMatchId(params.id);
       setPage("match");
-    } else if (target === "upload" || target === "settings" || target === "matches") {
+    } else if (target === "upload" || target === "settings" || target === "bowler-tags" || target === "matches") {
       setPage(target as Page);
     }
     window.scrollTo(0, 0);
@@ -69,6 +70,8 @@ function App() {
     switch (page) {
       case "settings":
         return <SettingsPage onNavigate={navigate} />;
+      case "bowler-tags":
+        return <BowlerTagsPage onNavigate={navigate} />;
       case "match":
         return <MatchDetailPage matchId={matchId} onNavigate={navigate} />;
       case "matches":
