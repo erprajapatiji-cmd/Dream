@@ -4,6 +4,7 @@ import { normalizeMatchFormat, detectMatchFormat, toBallPayload } from "@/lib/cs
 import { parseCricsheetCsv } from "@/lib/cricsheetCsv";
 import { parseCricsheetJson } from "@/lib/cricsheetJson";
 import { parseCSV, normalizeHeader } from "@/lib/csv";
+import { hfBallRow } from "@/lib/hfSync";
 import type { ParsedMatchRow } from "@/lib/csv";
 
 function makeFile(name: string, content: string): File {
@@ -67,6 +68,33 @@ const JSON_MATCH = JSON.stringify({
 
 const SUMMARY_CSV = `match_id,season,date,team1,team2,venue,city,result,result_margin
 99999,2024,2024-11-15,India,Australia,Melbourne Cricket Ground,Melbourne,India,5 wickets`;
+
+describe("hfBallRow", () => {
+  it("keeps HF ball notation compatible with the shared importer", () => {
+    const mapped = hfBallRow({
+      match_id: "1539436",
+      innings: "1",
+      ball: "0.7",
+      actual_delivery: "0.6",
+      over_no: "0",
+      striker: "SV Samson",
+      non_striker: "Abhishek Sharma",
+      bowler: "JA Duffy",
+      runs_off_bat: "0",
+      extras: "1",
+      wides: "1",
+      match_type: "T20",
+    });
+
+    expect(mapped?.ball).toBe("0.7");
+    const payload = toBallPayload(mapped ?? {}, undefined);
+    expect(payload?.match_id).toBe("1539436");
+    expect(payload?.over).toBe(0);
+    expect(payload?.ball).toBe(6);
+    expect(payload?.runs_extra).toBe(1);
+    expect(payload?.extras_type).toBe("wides");
+  });
+});
 
 describe("normalizeMatchFormat", () => {
   it("detects T20 from various inputs", () => {

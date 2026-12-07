@@ -42,8 +42,9 @@ export function hfBallRow(row: ParsedMatchRow): ParsedMatchRow | null {
   return {
     match_id: matchId,
     innings_no: getField(row, "innings"),
-    over: getField(row, "over_no"),
-    ball: getField(row, "actual_delivery"),
+    // Keep Cricsheet's original ball notation (0.1, 0.2, 0.7 for an extra).
+    // The shared importer derives the integer over and delivery from this value.
+    ball: getField(row, "ball"),
     batter: striker,
     non_striker: getField(row, "non_striker"),
     bowler,
@@ -189,7 +190,7 @@ export async function streamHfCsv(
         buffer = buffer.slice(newlineIndex + 1);
         if (line.trim().length > 0) await handleLine(line, false);
       }
-      handlers.onProgress?.(rowsProcessed, totalBytes ? 0 : 0, totalBytes);
+      handlers.onProgress?.(rowsProcessed, 0, totalBytes);
     }
     if (buffer.trim().length > 0) await handleLine(buffer, true);
   } finally {

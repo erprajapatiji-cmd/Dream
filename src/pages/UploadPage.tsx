@@ -372,7 +372,12 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
         filesProcessed: selectedFiles.length,
       });
       setImportedFileCount((n) => n + selectedFiles.length);
-      recordImportResult(selectedFiles.map((f) => f.name), summary, historyMessage);
+      recordImportResult(selectedFiles.map((f) => f.name), {
+        ...summary,
+        matches: summary.importedMatches,
+        innings: summary.importedInnings,
+        balls: summary.importedBalls,
+      }, historyMessage);
       refreshHistory();
     } catch (err) {
       console.error("CSV import failed", err);
@@ -380,7 +385,13 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
       const finalMsg = msg.includes("Import service returned") ? `Backend error: ${msg}` : msg;
       setUploadError(finalMsg);
       setFailedFilesForRetry(retryFiles);
-      recordImportResult(selectedFiles.map((f) => f.name), summary.importedMatches > 0 || summary.importedBalls > 0 ? { ...summary, filesProcessed: selectedFiles.length } : null, finalMsg);
+      recordImportResult(selectedFiles.map((f) => f.name), summary.importedMatches > 0 || summary.importedBalls > 0 ? {
+        ...summary,
+        matches: summary.importedMatches,
+        innings: summary.importedInnings,
+        balls: summary.importedBalls,
+        filesProcessed: selectedFiles.length,
+      } : null, finalMsg);
       refreshHistory();
     } finally {
       setUploadImporting(false);
@@ -543,8 +554,12 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
           });
         },
       });
+      if (totalRows === 0) {
+        throw new Error(`${label} dataset se koi ball-by-ball row read nahi hui. Dataset file ya connection check karke dobara try karein.`);
+      }
       setHfProgress({ rows: totalRows, done: true });
       setUploadResult({
+        matches: savedMatches, innings: 0, balls: savedBalls,
         pairedGroups: 0, combinedFiles: 0, infoOnlyFiles: 0, ballOnlyFiles: 0,
         summaryFiles: 0, jsonFiles: 0,
         importedMatches: savedMatches, importedInnings: 0, importedBalls: savedBalls,
@@ -552,6 +567,7 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
       });
       setImportedFileCount((n) => n + 1);
       recordImportResult([`Hugging Face — ${label}`], {
+        matches: savedMatches, innings: 0, balls: savedBalls,
         importedMatches: savedMatches, importedInnings: 0, importedBalls: savedBalls,
         failedFiles: 0, skippedFiles: 0, filesProcessed: 1,
       }, null);
