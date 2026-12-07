@@ -542,8 +542,8 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
           const committed = await importMatchesBatch(rows);
           savedMatches += committed;
         },
-        onBalls: async (rows, matchId) => {
-          const res = await importBallsBatch(rows, undefined, matchId);
+        onBalls: async (rows) => {
+          const res = await importBallsBatch(rows);
           savedBalls += res.balls;
           savedMatches += res.matches;
           totalRows += rows.length;

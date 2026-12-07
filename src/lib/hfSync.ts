@@ -101,13 +101,13 @@ export function hfMatchRow(row: ParsedMatchRow): ParsedMatchRow | null {
 
 export interface HfStreamHandlers {
   onMatches: (rows: ParsedMatchRow[]) => void | Promise<void>;
-  onBalls: (rows: ParsedMatchRow[], matchId: string) => void | Promise<void>;
+  onBalls: (rows: ParsedMatchRow[]) => void | Promise<void>;
   onProgress?: (rowsProcessed: number, bytes: number, totalBytes: number) => void;
 }
 
 // Fetch one HF CSV and stream it in batches. cache: "force-cache" keeps the
 // ~50-800MB response in the browser cache so a re-run doesn't re-download it.
-// Rows are grouped by match_id before being handed to onBalls.
+// Rows are handed to callbacks in database-sized batches.
 export async function streamHfCsv(
   file: string,
   handlers: HfStreamHandlers,
@@ -129,14 +129,20 @@ export async function streamHfCsv(
   let buffer = "";
   let rowsProcessed = 0;
   let matchesSeen = 0;
+  let matchBatch: ParsedMatchRow[] = [];
   let ballBatch: ParsedMatchRow[] = [];
-  let ballBatchMatchId = "";
+
+  const flushMatchBatch = async () => {
+    if (matchBatch.length === 0) return;
+    await handlers.onMatches(matchBatch);
+    matchBatch = [];
+  };
 
   const flushBallBatch = async () => {
     if (ballBatch.length === 0) return;
-    await handlers.onBalls(ballBatch, ballBatchMatchId);
+    // The batch may contain several matches. Each row keeps its own match_id.
+    await handlers.onBalls(ballBatch);
     ballBatch = [];
-    ballBatchMatchId = "";
   };
 
   const handleRow = async (row: ParsedMatchRow) => {
@@ -145,25 +151,18 @@ export async function streamHfCsv(
       const mapped = hfMatchRow(row);
       if (mapped) {
         matchesSeen += 1;
-        await flushBallBatch();
-        await handlers.onMatches([mapped]);
+        matchBatch.push(mapped);
+        if (matchBatch.length >= batchSize) await flushMatchBatch();
       }
       return;
     }
     const mapped = hfBallRow(row);
     if (!mapped) return;
-    const matchId = mapped.match_id ?? "";
-    if (matchId !== ballBatchMatchId && ballBatch.length > 0) {
-      await flushBallBatch();
-    }
-    if (ballBatch.length === 0) ballBatchMatchId = matchId;
     ballBatch.push(mapped);
-    if (ballBatch.length >= batchSize) {
-      await flushBallBatch();
-    }
+    if (ballBatch.length >= batchSize) await flushBallBatch();
   };
 
-  const handleLine = async (line: string, isFinal: boolean) => {
+  const handleLine = async (line: string) => {
     if (!headers) {
       delimiter = detectDelimiter(line);
       headers = parseCsvLine(line, delimiter);
@@ -175,7 +174,6 @@ export async function streamHfCsv(
       row[headers[j]] = values[j] ?? "";
     }
     await handleRow(row);
-    if (isFinal) await flushBallBatch();
   };
 
   try {
@@ -188,11 +186,13 @@ export async function streamHfCsv(
       while ((newlineIndex = buffer.indexOf("\n")) !== -1) {
         const line = buffer.slice(0, newlineIndex).replace(/\r$/, "");
         buffer = buffer.slice(newlineIndex + 1);
-        if (line.trim().length > 0) await handleLine(line, false);
+        if (line.trim().length > 0) await handleLine(line);
       }
       handlers.onProgress?.(rowsProcessed, 0, totalBytes);
     }
-    if (buffer.trim().length > 0) await handleLine(buffer, true);
+    if (buffer.trim().length > 0) await handleLine(buffer);
+    await flushMatchBatch();
+    await flushBallBatch();
   } finally {
     reader.releaseLock();
   }
