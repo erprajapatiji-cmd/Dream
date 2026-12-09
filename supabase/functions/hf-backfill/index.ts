@@ -450,6 +450,7 @@ Deno.serve(async (req: Request) => {
     };
 
     let done = false;
+    let skipHeader = offset === 0;
     while (true) {
       const { done: streamDone, value } = await reader.read();
       if (value) {
@@ -462,6 +463,10 @@ Deno.serve(async (req: Request) => {
         processedBytes += encoder.encode(completePart).length;
         buffer = buffer.slice(lastNewline + 1);
         for (const rawLine of completePart.split("\n")) {
+          if (skipHeader) {
+            skipHeader = false;
+            continue;
+          }
           await handleLine(rawLine.replace(/\r$/, ""));
         }
       }
