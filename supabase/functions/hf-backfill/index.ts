@@ -247,7 +247,10 @@ async function fetchChunk(file: string, offset: number): Promise<{ body: Readabl
   if (response.status >= 300 && response.status < 400) {
     const location = response.headers.get("Location");
     if (!location) return { body: null, status: response.status };
-    response = await fetch(location, { headers: rangeHeader });
+    // Hugging Face can return a relative /api/resolve-cache redirect.
+    // Resolve it against the original HF URL before calling fetch again.
+    const redirectUrl = new URL(location, url).toString();
+    response = await fetch(redirectUrl, { headers: rangeHeader });
   }
   if (!response.ok && response.status !== 206) return { body: null, status: response.status };
   return { body: response.body, status: response.status };
