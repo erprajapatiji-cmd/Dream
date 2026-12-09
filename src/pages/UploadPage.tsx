@@ -1,8 +1,9 @@
 import { useState, useRef, useCallback, useEffect } from "react";
-import { Upload, CheckCircle, AlertCircle, Loader2, ArrowLeft, Database, FilePlus2, FolderOpen, Info, AlertTriangle, History, Download, RotateCcw, ListFilter, CloudDownload } from "lucide-react";
+import { Upload, CheckCircle, AlertCircle, Loader2, ArrowLeft, Database, FilePlus2, FolderOpen, Info, AlertTriangle, History, Download, RotateCcw, ListFilter, CloudDownload, Server } from "lucide-react";
 import { parseCSVStream, parseCSV, normalizeHeader } from "@/lib/csv";
 import { importMatchesBatch, importBallsBatch } from "@/lib/csvImport";
 import { HF_DATASETS, HF_MATCH_INFO_FILE, streamHfCsv } from "@/lib/hfSync";
+import { runServerBackfill } from "@/lib/hfServerImport";
 import { parseCricsheetJson, type ParsedCricsheetMatch } from "@/lib/cricsheetJson";
 import { parseCricsheetCsv, parseCricsheetInfo } from "@/lib/cricsheetCsv";
 import { classifyAndPair, emptyImportSummary, type PairingResult } from "@/lib/filePairing";
@@ -49,6 +50,8 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
   const [showFailedFiles, setShowFailedFiles] = useState(false);
   const [hfSyncing, setHfSyncing] = useState<string | null>(null);
   const [hfProgress, setHfProgress] = useState<{ rows: number; done: boolean; error?: string } | null>(null);
+  const [hfServerSyncing, setHfServerSyncing] = useState<string | null>(null);
+  const [hfServerProgress, setHfServerProgress] = useState<{ rows: number; matches: number; balls: number; done: boolean; error?: string } | null>(null);
 
   const refreshHistory = useCallback(() => {
     setHistory(getUploadHistory());
@@ -583,6 +586,51 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
     }
   }, [hfSyncing, importMatchesBatch, importBallsBatch, refreshHistory]);
 
+  // Server-side import: edge function downloads the HF CSV and upserts rows
+  // itself — browser never streams the file, so large datasets don't stall.
+  const handleHfServerSync = useCallback(async (datasetKey: string, label: string) => {
+    if (hfServerSyncing) return;
+    setHfServerSyncing(datasetKey);
+    setHfServerProgress({ rows: 0, matches: 0, balls: 0, done: false });
+    setUploadError(null);
+    setUploadResult(null);
+    try {
+      // Match details first so matches carry full info, not just stubs.
+      await runServerBackfill(HF_MATCH_INFO_FILE);
+      const totals = await runServerBackfill(`${datasetKey}.csv`, (p) => {
+        setHfServerProgress({ ...p, done: false });
+        setUploadProgress({
+          total: 0, current: p.rows, phase: `Hugging Face (server): ${label} — ${p.rows.toLocaleString()} rows processed`,
+          committedRows: p.balls, fileName: `${datasetKey}.csv`,
+        });
+      });
+      if (totals.rows === 0) {
+        throw new Error(`${label} dataset se koi row read nahi hui. Dobara try karein.`);
+      }
+      setHfServerProgress({ ...totals, done: true });
+      setUploadResult({
+        matches: totals.matches, innings: 0, balls: totals.balls,
+        pairedGroups: 0, combinedFiles: 0, infoOnlyFiles: 0, ballOnlyFiles: 0,
+        summaryFiles: 0, jsonFiles: 0,
+        importedMatches: totals.matches, importedInnings: 0, importedBalls: totals.balls,
+        failedFiles: 0, skippedFiles: 0, filesProcessed: 1,
+      });
+      recordImportResult([`Hugging Face (server) — ${label}`], {
+        matches: totals.matches, innings: 0, balls: totals.balls,
+        importedMatches: totals.matches, importedInnings: 0, importedBalls: totals.balls,
+        failedFiles: 0, skippedFiles: 0, filesProcessed: 1,
+      }, null);
+      refreshHistory();
+    } catch (err) {
+      const msg = err instanceof Error && err.message ? err.message : "Server import failed.";
+      setHfServerProgress((prev) => prev ? { ...prev, done: true, error: msg } : { rows: 0, matches: 0, balls: 0, done: true, error: msg });
+      setUploadError(msg);
+    } finally {
+      setHfServerSyncing(null);
+      setUploadProgress(null);
+    }
+  }, [hfServerSyncing, refreshHistory]);
+
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
@@ -922,7 +970,7 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
                 <button
                   key={ds.key}
                   onClick={() => void handleHfSync(ds.key, ds.label)}
-                  disabled={hfSyncing !== null}
+                  disabled={hfSyncing !== null || hfServerSyncing !== null}
                   title={ds.description}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-2 text-xs font-medium text-slate-200 transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
                 >
@@ -930,6 +978,44 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
                   {ds.label}
                 </button>
               ))}
+            </div>
+
+            <div className="mt-5 rounded-lg border border-blue-500/25 bg-blue-500/5 p-4">
+              <div className="flex items-center gap-2">
+                <Server size={15} className="text-blue-400" />
+                <h4 className="text-sm font-semibold text-slate-200">Server se import (bade datasets ke liye recommended)</h4>
+              </div>
+              <p className="mt-1.5 text-xs text-slate-400">
+                Browser aapki taraf se file download nahi karta — server seedha Hugging Face se data le kar database mein save karta hai. IPL jaisi badi files bhi bina ruke import hoti hain.
+              </p>
+              {hfServerProgress && !hfServerProgress.done && (
+                <div className="mt-3 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-blue-200">
+                  <Loader2 size={14} className="mr-2 inline animate-spin" />
+                  {hfServerProgress.rows.toLocaleString()} rows processed · {hfServerProgress.balls.toLocaleString()} balls saved...
+                </div>
+              )}
+              {hfServerProgress?.done && !hfServerProgress.error && (
+                <div className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">
+                  Ho gaya — {hfServerProgress.matches.toLocaleString()} matches · {hfServerProgress.balls.toLocaleString()} balls saved.
+                </div>
+              )}
+              {hfServerProgress?.error && (
+                <div className="mt-3 rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-200">{hfServerProgress.error}</div>
+              )}
+              <div className="mt-3 flex flex-wrap gap-2">
+                {HF_DATASETS.map((ds) => (
+                  <button
+                    key={ds.key}
+                    onClick={() => void handleHfServerSync(ds.key, ds.label)}
+                    disabled={hfSyncing !== null || hfServerSyncing !== null}
+                    title={ds.description}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600/80 px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {hfServerSyncing === ds.key ? <Loader2 size={14} className="animate-spin" /> : <Server size={14} />}
+                    {ds.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 

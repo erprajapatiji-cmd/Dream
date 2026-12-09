@@ -4,5 +4,8 @@ verify_jwt = false
 [functions.csv-import]
 verify_jwt = true
 
+[functions.hf-backfill]
+verify_jwt = true
+
 [functions.admin-api-keys]
 verify_jwt = true
