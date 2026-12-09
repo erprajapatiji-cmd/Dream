@@ -11,6 +11,17 @@ export interface ServerBackfillProgress {
 }
 
 const MAX_CHUNKS = 5000;
+const CHUNK_RETRIES = 5;
+
+interface ServerBackfillChunk {
+  nextOffset?: number;
+  done?: boolean;
+  rowsRead?: number;
+  matchesCommitted?: number;
+  ballsCommitted?: number;
+}
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function runServerBackfill(
   file: string,
@@ -25,14 +36,37 @@ export async function runServerBackfill(
 
   for (let i = 0; i < MAX_CHUNKS; i++) {
     const url = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/hf-backfill?file=${encodeURIComponent(file)}&offset=${offset}`;
-    const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
-    if (!res.ok) {
-      const body = await res.json().catch(() => ({}));
-      throw new Error(body.error || `Import service returned ${res.status}`);
+
+    // Ek chunk fail hona pura import cancel nahi karta — cursor wahi rehta hai
+    // aur server dedupe karta hai, isliye retry bilkul safe hai.
+    let data: ServerBackfillChunk | null = null;
+    let lastError: Error | null = null;
+    for (let attempt = 0; attempt <= CHUNK_RETRIES; attempt++) {
+      if (attempt > 0) await sleep(1000 * 2 ** (attempt - 1));
+      try {
+        const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
+        if (res.status >= 500 || res.status === 429) {
+          lastError = new Error(`Import service returned ${res.status}`);
+          continue;
+        }
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          throw new Error(body.error || `Import service returned ${res.status}`);
+        }
+        const parsed = await res.json();
+        if (!parsed || typeof parsed !== "object" || parsed.error) {
+          throw new Error(String(parsed?.error ?? "Invalid response from import service"));
+        }
+        data = parsed as ServerBackfillChunk;
+        break;
+      } catch (err) {
+        // TypeError "Failed to fetch" (network flap) ya JSON parse — dono retry-able.
+        if (err instanceof Error && err.message.startsWith("Import service returned 4")) throw err;
+        lastError = err instanceof Error ? err : new Error(String(err));
+      }
     }
-    const data = await res.json();
-    if (!data || typeof data !== "object" || data.error) {
-      throw new Error(String(data?.error ?? "Invalid response from import service"));
+    if (!data) {
+      throw lastError ?? new Error("Import chunk failed after retries");
     }
     totals.rows += Number(data.rowsRead ?? 0);
     totals.matches += Number(data.matchesCommitted ?? 0);
