@@ -61,10 +61,10 @@ export default function BowlerTagsPage({ onNavigate }: { onNavigate: (page: stri
         fetchUntaggedBowlers(2000),
       ]);
       setTags(tagRows);
-      setSuggestions(untagged.map((u) => u.bowler));
+      setSuggestions(untagged);
       const namesToCount = [
         ...tagRows.map((t) => t.name),
-        ...untagged.slice(0, 50).map((u) => u.bowler),
+        ...untagged.slice(0, 50),
       ];
       if (namesToCount.length > 0) {
         setBallCounts(await fetchBowlerBallCounts(namesToCount));

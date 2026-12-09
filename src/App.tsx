@@ -8,7 +8,7 @@ import LoginPage from "@/pages/LoginPage";
 import { useUploadProgress } from "@/lib/uploadProgress";
 import { supabase } from "@/lib/supabase";
 
-type Page = "matches" | "match" | "upload" | "settings";
+type Page = "matches" | "match" | "upload" | "settings" | "bowler-tags";
 
 const ALLOWED_EMAIL = "erprajapatiji@gmail.com";
 

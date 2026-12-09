@@ -17,6 +17,7 @@ interface ServerBackfillChunk {
   nextOffset?: number;
   done?: boolean;
   rowsRead?: number;
+  rowsSkipped?: number;
   matchesCommitted?: number;
   ballsCommitted?: number;
 }
@@ -72,6 +73,15 @@ export async function runServerBackfill(
     totals.matches += Number(data.matchesCommitted ?? 0);
     totals.balls += Number(data.ballsCommitted ?? 0);
     totals.done = Boolean(data.done);
+    // Fail-stop: koi row bina save hue skip hui to aage processing nahi —
+    // error dikhao, user dobara click karega to wahi cursor se hoga.
+    const skipped = Number(data.rowsSkipped ?? 0);
+    if (skipped > 0) {
+      throw new Error(
+        `${skipped} rows save nahi hui (invalid/blank data). Import wahi ruka hai — ` +
+        `dobara click karne par isi jagah se retry hoga. Agar baar-baar aaye to mujhe bataiye.`
+      );
+    }
     onProgress?.({ ...totals });
 
     const nextOffset = Number(data.nextOffset ?? offset);

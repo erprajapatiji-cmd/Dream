@@ -294,6 +294,12 @@ async function insertBalls(admin: ReturnType<typeof createClient>, rows: BallRow
     if (error) throw new Error(`match resolve: ${error.message}`);
     for (const m of data ?? []) matchMap.set(m.match_id, m.id);
   }
+  // Fail-stop: agar koi match id resolve nahi hua to us file ke rows save
+  // nahi hue — aage badhne se pehle error do, retry wahi cursor se hoga.
+  const unresolvedMatches = stubs.filter((id) => !matchMap.has(id));
+  if (unresolvedMatches.length > 0) {
+    throw new Error(`Rows save nahi hui — match ID resolve nahi hua: ${unresolvedMatches.slice(0, 5).join(", ")}`);
+  }
 
   // Innings upsert keyed by uuid:innings_no with team info from ball rows.
   const inningsTeamMap = new Map<string, { match_uuid: string; innings_no: number; batting_team?: string; bowling_team?: string }>();
@@ -320,6 +326,10 @@ async function insertBalls(admin: ReturnType<typeof createClient>, rows: BallRow
     const { data, error } = await admin.from("innings").select("id, match_id, innings_no").in("match_id", batch);
     if (error) throw new Error(`innings resolve: ${error.message}`);
     for (const i of data ?? []) inningsMap.set(`${i.match_id}:${i.innings_no}`, i.id);
+  }
+  const unresolvedInnings = inningsRows.filter((i) => !inningsMap.has(`${i.match_id}:${i.innings_no}`));
+  if (unresolvedInnings.length > 0) {
+    throw new Error(`Rows save nahi hui — innings resolve nahi hua (match ${unresolvedInnings[0].match_uuid} innings ${unresolvedInnings[0].innings_no})`);
   }
 
   const records = rows.flatMap((b) => {
@@ -388,7 +398,7 @@ Deno.serve(async (req: Request) => {
     const { body, status } = await fetchChunk(file, offset);
     if (!body) {
       // 416 = offset at/past EOF → this cursor is finished
-      if (status === 416) return json({ nextOffset: offset, done: true, rowsRead: 0, matchesCommitted: 0, ballsCommitted: 0 });
+      if (status === 416) return json({ nextOffset: offset, done: true, rowsRead: 0, rowsSkipped: 0, matchesCommitted: 0, ballsCommitted: 0 });
       return json({ error: `Hugging Face returned ${status}` }, 502);
     }
 
@@ -407,6 +417,7 @@ Deno.serve(async (req: Request) => {
     const ballBatch: BallRow[] = [];
     let matchesCommitted = 0;
     let ballsCommitted = 0;
+    let rowsSkipped = 0;
 
     const flushMatches = async () => {
       if (matchBatch.length === 0) return;
@@ -431,6 +442,8 @@ Deno.serve(async (req: Request) => {
         if (mapped) {
           matchBatch.push(mapped);
           if (matchBatch.length >= DB_BATCH) await flushMatches();
+        } else {
+          rowsSkipped++;
         }
         return;
       }
@@ -438,6 +451,8 @@ Deno.serve(async (req: Request) => {
       if (mapped) {
         ballBatch.push(mapped);
         if (ballBatch.length >= DB_BATCH) await flushBalls();
+      } else {
+        rowsSkipped++;
       }
     };
 
@@ -487,6 +502,7 @@ Deno.serve(async (req: Request) => {
       nextOffset: offset + processedBytes,
       done,
       rowsRead,
+      rowsSkipped,
       matchesCommitted,
       ballsCommitted,
       elapsedMs: Date.now() - started,
