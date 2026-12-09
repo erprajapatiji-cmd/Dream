@@ -9,32 +9,33 @@
 ## Brand personality & voice
 
 - Production-grade, not cookie-cutter. Beautiful, intentional design.
-- User-facing copy uses Hindi/Hinglish when the user writes in Hindi, explaining technical steps clearly.
+- User-facing copy uses Hindi/Hinglish when the user writes in Hindi, explaining technical steps clearly (e.g., problem → fix → next-step structure).
 
 ## Visual design & UX direction
 
 - File/import flow: selection count, prominent bulk import button ("Import All N Files"), import progress with "File X of Y processed", current filename, and per-file row counter.
-- Upload page has a "Hugging Face se direct import" section: 7 dataset buttons (IPL, T20 Men/Women, ODI Men/Women, Test Men/Women) under supported-formats area, with live progress ("X rows downloaded...") and result summary (matches/balls saved).
+- Upload page: "Hugging Face se direct import" section with 7 dataset buttons (IPL, T20 Men/Women, ODI Men/Women, Test Men/Women), live progress ("X rows downloaded...") and result summary (matches/balls saved).
+- Each dataset also has a blue **"Server se import"** button in a recommended section — positioned as more reliable than browser-side buttons.
 - Matchup splits (vs pace/spin, vs left/right-arm) surface in UI; missing data shows a clear note instead of empty-looking filters.
-- Bowler Tags page pattern: add form (name + Pace/Spin + Left/Right-arm selects), untagged bowlers suggested by ball count (one-click name fill), tagged list with search, arm filter, edit (pencil) and delete (dustbin) actions. Entry point is a "Bowler Tags" card on the Settings page; wired into App.tsx navigation.
+- Bowler Tags page pattern: add form (name + Pace/Spin + Left/Right-arm selects), untagged bowlers suggested by ball count (one-click name fill), tagged list with search, arm filter, edit/delete actions. Entry point is a "Bowler Tags" card on Settings; wired into App.tsx navigation.
 - Built with JSX + Tailwind; lucide-react icons; `@/` alias for `src/` imports.
 
 ## Decisions, constraints & rationale
 
 - Kaggle datasets are the source; API key required to transmit records.
-- HF direct sync: streaming CSV reader maps HF columns to cricsheet-compatible over/ball format; match details (teams, venue, toss, result, umpires) imported alongside balls. No CSV download; results go to Recent Uploads history. Data is Cricsheet-sourced, daily refreshed.
-- IPL dataset: 1,243 unique matches, 295,732 ball rows; only one IPL CSV exists (parquet is the same data compressed).
-- Imports previously stalled ~500 matches due to per-match DB requests; fixed with batched/grouped inserts. Re-clicking IPL re-import reconciles incomplete imports.
-- Matchup splits were previously unfilled because `bowler_attributes` was empty; HF dataset lacks pace/spin and arm info. Resolved via manual tagging: bowler tags stored (table + RLS already existed) plus two helper RPC functions that join tags against `player_matchup_stats`. Tags are name-keyed; saving the same name updates rather than duplicates. Tagging is pure frontend + RPC (no schema change needed).
-- Tagging ~50 top bowlers covers most matches; suggestion list ranks by balls bowled (e.g. B Lee ~11,001 balls in test data).
-- Large datasets (Test Men ~268MB) slow on first browser-side stream; IPL (~49MB) fastest; browser cache avoids re-download. Browser processes in chunks (~500); total shown equals what the browser actually delivered.
-- Verify changes with typecheck, test suite (~87 tests), and production build before responding.
+- HF direct sync: streaming CSV reader maps HF columns to cricsheet-compatible over/ball format; match details imported alongside balls. No CSV download; results go to Recent Uploads history. Cricsheet-sourced, daily refreshed.
+- IPL dataset: 2007/08–2026, 1,243 matches, ~295,732 balls — complete already; no new dataset needed, just server-import once.
+- Browser-side IPL (49MB) streaming bug: match details saved but ball rows truncated mid-file; no match was complete. Fixed via **server-side import**: server streams directly from HF to DB in small chunks, avoiding browser timeouts; recommended for all datasets.
+- Re-clicking a dataset's import reconciles incomplete imports with automatic dedupe — no duplicate rows.
+- Earlier stall (~500 matches) was per-match DB requests; fixed with batched/grouped inserts.
+- Matchup splits were empty because `bowler_attributes` had no pace/spin/arm data (HF dataset lacks it). Resolved via manual bowler tags + two helper RPCs joining tags against `player_matchup_stats`. Tags are name-keyed (same name updates, no duplicates); frontend + RPC only, no schema change.
+- Tagging ~50 top bowlers covers most matches; suggestions ranked by balls bowled.
+- Large datasets (Test Men ~268MB) slow on first browser-side stream; browser cache avoids re-download; browser chunks ~500 rows.
+- Verify changes with typecheck, test suite (~87 tests), production build, and a quick live check (authed endpoint should return 401 without auth, not 404) before responding.
 - Avoid extra UI packages unless absolutely necessary or requested.
 
 ## Open questions & assumptions
 
-- Whether server-side processing or a backend exists for the API pipeline, or if this is frontend-only scaffolding.
-- How Kaggle data is obtained and where the API key is stored/used.
-- Whether other datasets (T20/ODI/Test) hit the old per-match request bottleneck or all use the batched flow.
-- HF sync performance/timeout behavior for the largest datasets in constrained environments.
-- Bowler name matching between manual tags and `player_matchup_stats` (exact-name join) — possible mismatches from dataset naming variants unverified.
+- Where the API key is stored/used; how Kaggle data is obtained server-side.
+- Server-import timeout/reliability for largest datasets (Test Men) in constrained environments.
+- Bowler name matching between manual tags and `player_matchup_stats` (exact-name join) — dataset naming-variant mismatches unverified.
