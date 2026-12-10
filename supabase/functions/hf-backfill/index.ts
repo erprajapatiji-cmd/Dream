@@ -202,10 +202,22 @@ function hfBallRow(row: Row): BallRow | null {
   const matchId = getField(row, "match_id").trim();
   const striker = getField(row, "striker").trim();
   const bowler = getField(row, "bowler").trim();
-  if (!matchId || !striker || !bowler) return null;
+  const ballValue = getField(row, "ball").trim();
+  const inningsValue = getField(row, "innings").trim();
+  const deliveryNumber = Number.parseFloat(ballValue);
+  const inningsNumber = Number.parseInt(inningsValue, 10);
+  if (
+    !matchId ||
+    !striker ||
+    !bowler ||
+    !ballValue ||
+    !Number.isFinite(deliveryNumber) ||
+    deliveryNumber < 0 ||
+    !Number.isFinite(inningsNumber) ||
+    inningsNumber < 1
+  ) return null;
   // Keep Cricsheet's original ball notation (0.1, 0.2, 0.7 for an extra) and
   // derive the integer over/delivery from it, same as the browser importer.
-  const deliveryNumber = numericField(row, "ball");
   const deliveryFraction = Math.round((deliveryNumber - Math.floor(deliveryNumber)) * 10);
   const wicketType = getField(row, "wicket_type");
   const playerOut = getField(row, "player_dismissed");
@@ -213,7 +225,7 @@ function hfBallRow(row: Row): BallRow | null {
   const runsExtra = numericField(row, "extras");
   return {
     match_id: matchId,
-    innings_no: Math.trunc(numericField(row, "innings")) || 1,
+    innings_no: inningsNumber,
     over: Math.floor(deliveryNumber),
     ball: Math.max(0, deliveryFraction - 1),
     batter: striker || null,

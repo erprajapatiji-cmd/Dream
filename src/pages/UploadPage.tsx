@@ -51,7 +51,7 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
   const [hfSyncing, setHfSyncing] = useState<string | null>(null);
   const [hfProgress, setHfProgress] = useState<{ rows: number; done: boolean; error?: string } | null>(null);
   const [hfServerSyncing, setHfServerSyncing] = useState<string | null>(null);
-  const [hfServerProgress, setHfServerProgress] = useState<{ rows: number; matches: number; balls: number; done: boolean; error?: string } | null>(null);
+  const [hfServerProgress, setHfServerProgress] = useState<{ rows: number; matches: number; balls: number; skipped: number; done: boolean; error?: string } | null>(null);
 
   const refreshHistory = useCallback(() => {
     setHistory(getUploadHistory());
@@ -591,7 +591,7 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
   const handleHfServerSync = useCallback(async (datasetKey: string, label: string) => {
     if (hfServerSyncing) return;
     setHfServerSyncing(datasetKey);
-    setHfServerProgress({ rows: 0, matches: 0, balls: 0, done: false });
+    setHfServerProgress({ rows: 0, matches: 0, balls: 0, skipped: 0, done: false });
     setUploadError(null);
     setUploadResult(null);
     try {
@@ -613,17 +613,17 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
         pairedGroups: 0, combinedFiles: 0, infoOnlyFiles: 0, ballOnlyFiles: 0,
         summaryFiles: 0, jsonFiles: 0,
         importedMatches: totals.matches, importedInnings: 0, importedBalls: totals.balls,
-        failedFiles: 0, skippedFiles: 0, filesProcessed: 1,
+        skippedRows: totals.skipped, failedFiles: 0, skippedFiles: 0, filesProcessed: 1,
       });
       recordImportResult([`Hugging Face (server) — ${label}`], {
         matches: totals.matches, innings: 0, balls: totals.balls,
         importedMatches: totals.matches, importedInnings: 0, importedBalls: totals.balls,
-        failedFiles: 0, skippedFiles: 0, filesProcessed: 1,
+        skippedRows: totals.skipped, failedFiles: 0, skippedFiles: 0, filesProcessed: 1,
       }, null);
       refreshHistory();
     } catch (err) {
       const msg = err instanceof Error && err.message ? err.message : "Server import failed.";
-      setHfServerProgress((prev) => prev ? { ...prev, done: true, error: msg } : { rows: 0, matches: 0, balls: 0, done: true, error: msg });
+      setHfServerProgress((prev) => prev ? { ...prev, done: true, error: msg } : { rows: 0, matches: 0, balls: 0, skipped: 0, done: true, error: msg });
       setUploadError(msg);
     } finally {
       setHfServerSyncing(null);
@@ -686,7 +686,8 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
             <div className="rounded-lg bg-slate-900/40 px-3 py-2">Ball-only: <span className="font-semibold text-slate-200">{result.ballOnlyFiles}</span></div>
             <div className="rounded-lg bg-slate-900/40 px-3 py-2">Summary: <span className="font-semibold text-slate-200">{result.summaryFiles}</span></div>
             {(result.failedFiles ?? 0) > 0 && <div className="rounded-lg bg-red-500/10 px-3 py-2 text-red-300">Failed: {result.failedFiles}</div>}
-            {(result.skippedFiles ?? 0) > 0 && <div className="rounded-lg bg-amber-500/10 px-3 py-2 text-amber-300">Skipped: {result.skippedFiles}</div>}
+            {(result.skippedFiles ?? 0) > 0 && <div className="rounded-lg bg-amber-500/10 px-3 py-2 text-amber-300">Skipped files: {result.skippedFiles}</div>}
+            {(result.skippedRows ?? 0) > 0 && <div className="rounded-lg bg-amber-500/10 px-3 py-2 text-amber-300">Invalid/blank rows skipped: {(result.skippedRows ?? 0).toLocaleString()}</div>}
           </div>
 
           {error && (
@@ -992,11 +993,13 @@ export default function UploadPage({ onNavigate }: UploadPageProps) {
                 <div className="mt-3 rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-sm text-blue-200">
                   <Loader2 size={14} className="mr-2 inline animate-spin" />
                   {hfServerProgress.rows.toLocaleString()} rows processed · {hfServerProgress.balls.toLocaleString()} balls saved...
+                  {hfServerProgress.skipped > 0 && <span className="ml-1 text-amber-200">{hfServerProgress.skipped.toLocaleString()} invalid/blank skipped</span>}
                 </div>
               )}
               {hfServerProgress?.done && !hfServerProgress.error && (
                 <div className="mt-3 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">
                   Ho gaya — {hfServerProgress.matches.toLocaleString()} matches · {hfServerProgress.balls.toLocaleString()} balls saved.
+                  {hfServerProgress.skipped > 0 && ` ${hfServerProgress.skipped.toLocaleString()} invalid/blank rows skipped.`}
                 </div>
               )}
               {hfServerProgress?.error && (

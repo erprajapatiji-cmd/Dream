@@ -27,6 +27,7 @@ export interface ImportResult {
   importedMatches?: number;
   importedInnings?: number;
   importedBalls?: number;
+  skippedRows?: number;
   failedFiles?: number;
   skippedFiles?: number;
 }

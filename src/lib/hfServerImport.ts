@@ -7,6 +7,7 @@ export interface ServerBackfillProgress {
   rows: number;
   matches: number;
   balls: number;
+  skipped: number;
   done: boolean;
 }
 
@@ -32,7 +33,7 @@ export async function runServerBackfill(
   const token = session?.access_token;
   if (!token) throw new Error("Authentication required. Please sign in to import data.");
 
-  const totals = { rows: 0, matches: 0, balls: 0, done: false };
+  const totals = { rows: 0, matches: 0, balls: 0, skipped: 0, done: false };
   let offset = 0;
 
   for (let i = 0; i < MAX_CHUNKS; i++) {
@@ -72,16 +73,8 @@ export async function runServerBackfill(
     totals.rows += Number(data.rowsRead ?? 0);
     totals.matches += Number(data.matchesCommitted ?? 0);
     totals.balls += Number(data.ballsCommitted ?? 0);
+    totals.skipped += Number(data.rowsSkipped ?? 0);
     totals.done = Boolean(data.done);
-    // Fail-stop: koi row bina save hue skip hui to aage processing nahi —
-    // error dikhao, user dobara click karega to wahi cursor se hoga.
-    const skipped = Number(data.rowsSkipped ?? 0);
-    if (skipped > 0) {
-      throw new Error(
-        `${skipped} rows save nahi hui (invalid/blank data). Import wahi ruka hai — ` +
-        `dobara click karne par isi jagah se retry hoga. Agar baar-baar aaye to mujhe bataiye.`
-      );
-    }
     onProgress?.({ ...totals });
 
     const nextOffset = Number(data.nextOffset ?? offset);
