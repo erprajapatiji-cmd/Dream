@@ -1,0 +1,4232 @@
+[
+  {
+    "name": "Mohsin Khan",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "Rashid Khan",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "K Rabada",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "SN Khan",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "MN Samuels",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "SB Jakati",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "DA Warner",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "MP Stoinis",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "R Tewatia",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "RA Tripathi",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "RD Chahar",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "S Nadeem",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "MK Pandey",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "KS Williamson",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "G Gambhir",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "MK Tiwary",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "M Vohra",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "NB Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "R Bhatia",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "MA Wood",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "SK Raina",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "R Vinay Kumar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "SE Marsh",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Sachin Baby",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "J Yadav",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "AR Patel",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "PP Chawla",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "HH Pandya",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "SPD Smith",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "S Kaushik",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Left arm Wrist spin"
+  },
+  {
+    "name": "P Kumar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "DL Chahar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "K Khejroliya",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "MJ McClenaghan",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "AD Mathews",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Avesh Khan",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "AB Dinda",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "Shakib Al Hasan",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "K Gowtham",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "DA Miller",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "YK Pathan",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "STR Binny",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "TM Head",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Iqbal Abdulla",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Yuvraj Singh",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Swapnil Singh",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "MJ Guptill",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "CH Morris",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "LH Ferguson",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "HV Patel",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "S Gopal",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "KC Cariappa",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "Basil Thampi",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "AR Bawne",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "KV Sharma",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "V Kohli",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "KH Pandya",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "AF Milne",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "B Kumar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "SP Narine",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Ankit Sharma",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Z Khan",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "A Mishra",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "Ankit Soni",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "Tejas Baroka",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "SR Watson",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "Mohammed Shami",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "AJ Tye",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "DJ Bravo",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "B Indrajith",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "K Yadav",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "AS Roy",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "M Shahrukh Khan",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "MR Marsh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "R Shepherd",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "SA Abbott",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "OC McCoy",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "P Dubey",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "Mukesh Kumar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "DW Steyn",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "RP Meredith",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "JO Holder",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "R Sai Kishore",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "RK Bhui",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "AK Markram",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Akash Deep",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "Tilak Varma",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "RD Gaikwad",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "A Manohar",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "Fazalhaq Farooqi",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "KR Sen",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "M Jansen",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "FA Allen",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "M Theekshana",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "JC Archer",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "DJ Willey",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "PP Shaw",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Umran Malik",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "HF Gurney",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "CA Ingram",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "Mukesh Choudhary",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "SD Lad",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "J Little",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "M Pathirana",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "S Dube",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "S Midhun",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "CJ Dala",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "PVD Chameera",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "PK Garg",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Aman Hakim Khan",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "MS Wade",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Shahbaz Ahmed",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Ravi Bishnoi",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "KL Nagarkoti",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "DR Sams",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "DJ Mitchell",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "C Sakariya",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "S Lamichhane",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "GH Vihari",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "RR Rossouw",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "JR Hazlewood",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "KR Mayers",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "LI Meriwala",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "PN Mankad",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Abhishek Sharma",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "K Kartikeya",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox, Left arm Wrist spin"
+  },
+  {
+    "name": "AU Rashid",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "CV Varun",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "Kartik Tyagi",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "YBK Jaiswal",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "IC Porel",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "H Klaasen",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Virat Singh",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "Monu Kumar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "N Burger",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "SH Johnson",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast"
+  },
+  {
+    "name": "Sameer Rizvi",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "A Raghuvanshi",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "AA Kulkarni",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "SZ Mulani",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Prince Yadav",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "RJ Gleeson",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast Medium"
+  },
+  {
+    "name": "MJ Suthar",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "A Kamboj",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "V Kaverappa",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "KT Maphaka",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast"
+  },
+  {
+    "name": "D Jansen",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast"
+  },
+  {
+    "name": "R Ravindra",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Arshad Khan",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "Sumit Kumar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "Saurav Chauhan",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "DL Vettori",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Sanvir Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Yudhvir Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "Liton Das",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "WPUJC Vaas",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "AS Yadav",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "VRV Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "RP Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "GD McGrath",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "MF Maharoof",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "HH Gibbs",
+    "bowl_type": "unknown",
+    "bowl_arm": "right",
+    "source_style": "Right arm Bowler"
+  },
+  {
+    "name": "LR Shukla",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Vivrant Sharma",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "MG Bracewell",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "AB Agarkar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "SB Styris",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Naveen-ul-Haq",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "BJ Hodge",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "S Chanderpaul",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "T Kohli",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Nithish Kumar Reddy",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "KC Sangakkara",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Shahid Afridi",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "Umar Gul",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "Suyash Sharma",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "P Amarnath",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "N Wadhera",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "RR Sarwan",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "MA Khote",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "JH Kallis",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "B Geeves",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "Mohit Rathee",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "R Goyal",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Left arm Wrist spin"
+  },
+  {
+    "name": "Arshad Khan (2)",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "K Goel",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "SSB Magala",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "S Badrinath",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "VY Mahesh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "Mohammad Hafeez",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "JDP Oram",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "D Kalyankrishna",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "ST Jayasuriya",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "MW Short",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "M Manhas",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "B Lee",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "RT Ponting",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "DJ Hussey",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "TR Birt",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "AA Kazi",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "J Theron",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "SS Mundhe",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Sunny Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "R Bishnoi",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "AS Raut",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "R Sharma",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "RS Sodhi",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "MJ Lumb",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "LJ Wright",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "R Sathish",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Misbah-ul-Haq",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "OA Shah",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "AM Salvi",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "A Nel",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "NL McCullum",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "AN Ahmed",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "I Malhotra",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "MD Mishra",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "RJ Peterson",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "CA Pujara",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "A Uniyal",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "GR Napier",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "J Botha",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Kamran Khan",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "S Tyagi",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "CK Kapugedera",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "RJ Quiney",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "YA Abdulla",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "TM Dilshan",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "MN van Wyk",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "SS Shaikh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "AC Thomas",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "PD Collingwood",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "AP Dole",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "Jaskaran Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "AA Chavan",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "A Mithun",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "S Vidyut",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "JEC Franklin",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "AN Ghosh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "RR Raje",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "SS Sarkar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "RN ten Doeschate",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "DE Bollinger",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "S Ladda",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "DP Nannes",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast"
+  },
+  {
+    "name": "A Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "TP Sudhindra",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "S Randiv",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "PC Valthaty",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "P Awana",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Shoaib Akhtar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "RR Bhatkal",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "KK Cooper",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "AD Mascarenhas",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "JM Kemp",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "LPC Silva",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "SR Tendulkar",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak, Legbreak Googly"
+  },
+  {
+    "name": "RJ Harris",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "L Ablish",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "S Sriram",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Mashrafe Mortaza",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "SW Tait",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "DP Conway",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "C Green",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "VS Malik",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Sandeep Sharma",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Y Nagar",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "IR Jaggi",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "Imran Tahir",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "PJ Sangwan",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "MEK Hussey",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "L Ngidi",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "SM Pollock",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "Vijaykumar Vyshak",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "JW Hastings",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "Harshit Rana",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "A Tomar",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "CJ Jordan",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "P Chopra",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "SK Warne",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "AC Blizzard",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "DJG Sammy",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "KD Karthik",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "B Stanlake",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "MA Starc",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast"
+  },
+  {
+    "name": "SB Joshi",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Younis Khan",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Right arm Medium, Legbreak"
+  },
+  {
+    "name": "P Sahu",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "MM Patel",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "DB Das",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "RV Patel",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "T Taibu",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "CJ McKay",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "RA Shaikh",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "M Prasidh Krishna",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "GHS Garton",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast"
+  },
+  {
+    "name": "DS Kulkarni",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "A Zampa",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "RS Hangargekar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "HM Amla",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium, Right arm Offbreak"
+  },
+  {
+    "name": "RG Sharma",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "SK Trivedi",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "TL Suman",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "A Ashish Reddy",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "B Chipli",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "S Narwal",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "SD Chitnis",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Sunny Gupta",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "TG Southee",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "BCJ Cutting",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "BE Hendricks",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "BAW Mendis",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "SA Asnodkar",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "D Salunkhe",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "M Kaif",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "IC Pandey",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "P Dogra",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "LA Carseldine",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "Bipul Sharma",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "TD Paine",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "AA Noffke",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "F Behardien",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "PV Tambe",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "MC Juneja",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "K Upadhyay",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "MG Neser",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "UT Khawaja",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "KJ Abbott",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "DJ Muthuswami",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Anmolpreet Singh",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "JP Behrendorff",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "AT Rayudu",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "AD Russell",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "V Pratap Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "LE Plunkett",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "RE van der Merwe",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "RV Uthappa",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "PD Salt",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "V Shankar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "NJ Maddinson",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "CL White",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "Gurnoor Brar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "BB McCullum",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium, Right arm Offbreak"
+  },
+  {
+    "name": "M Morkel",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "KS Sharma",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "P Parameswaran",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "P Prasanth",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Lalit Yadav",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "DJ Hooda",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "IS Sodhi",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "BB Sran",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "DJ Harris",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Y Prithvi Raj",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "JP Duminy",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "NJ Rimmington",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "A Nehra",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "Harpreet Brar",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "GD Phillips",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "AUK Pathan",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Jalaj S Saxena",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak, Legbreak Googly"
+  },
+  {
+    "name": "R Parag",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "CR Brathwaite",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "DS Lehmann",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "SS Prabhudessai",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "N Thushara",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "LB Williams",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "Naman Dhir",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Gulbadin Naib",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "Aniket Verma",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "Tanush Kotian",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Priyansh Arya",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Suryansh Shedge",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "L Wood",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "G Coetzee",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "KA Maharaj",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "WG Jacks",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "J Fraser-McGurk",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "SB Dubey",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "S Joseph",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "D Ferreira",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "V Viyaskanth",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "V Puthur",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Left arm Wrist spin"
+  },
+  {
+    "name": "V Nigam",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "Arjun Tendulkar",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "SN Thakur",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "P Suyal",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "MB Parmar",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "R Powell",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "AP Majumdar",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "Anand Rajan",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "GC Viljoen",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "Atharva Taide",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Shoaib Malik",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Mohammad Asif",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "PA Patel",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Noor Ahmad",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Left arm Wrist spin"
+  },
+  {
+    "name": "Shivam Sharma",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "RM Patidar",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "LA Pomersbach",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "RG More",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Simarjeet Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "MM Ali",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "DB Ravi Teja",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "Mohammad Nabi",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "JP Faulkner",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "VR Aaron",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "B Sumanth",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "PH Solanki",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "KW Richardson",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "MA Agarwal",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "TS Mills",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast"
+  },
+  {
+    "name": "JE Root",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak, Legbreak"
+  },
+  {
+    "name": "KK Ahmed",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "DJ Jacobs",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "SA Yadav",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium, Right arm Offbreak"
+  },
+  {
+    "name": "BMAJ Mendis",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "PWA Mulder",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Zeeshan Ansari",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "J Overton",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "Ashwani Kumar",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "PHKD Mendis",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak, Slow Left arm Orthodox"
+  },
+  {
+    "name": "Himmat Singh",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "E Malinga",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "SK Rasheed",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "XC Bartlett",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "C Bosch",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "JG Bethell",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Karim Janat",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "M Tiwari",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "W O'Rourke",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "Harsh Dubey",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Musheer Khan",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "BKG Mendis",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "Arshdeep Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "DAJ Bracewell",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "AD Hales",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "DT Christian",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "CR Woakes",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "T Natarajan",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "KA Jamieson",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "KP Pietersen",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Joginder Sharma",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "T Henderson",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "UBT Chand",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Y Venugopal Rao",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "NM Coulter-Nile",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "T Mishra",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "AG Murtaza",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "S Sandeep Warrier",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "WD Parnell",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "Gurkeerat Singh",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "KB Arun Karthik",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "Pankaj Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "AB de Villiers",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "CJ Green",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "AJ Finch",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "D Wiese",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "JL Pattinson",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "MV Boucher",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "RW Price",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "A Mukund",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "OF Smith",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "Anureet Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "BB Samantray",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "GS Sandhu",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "B Laughlin",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "RS Gavaskar",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Navdeep Saini",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "Azmatullah Omarzai",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "Shivam Singh",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "MP Yadav",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "M Siddharth",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "T Kohler-Cadmore",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "PVSN Raju",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "DS Rathi",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "MS Bhandage",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "V Suryavanshi",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "A Mhatre",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "MS Dhoni",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "K Santokie",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "C Ganapathy",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "RA Bawa",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "UT Yadav",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "KMDN Kulasekara",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "BA Stokes",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "MK Lomror",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "T Shamsi",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Left arm Wrist spin"
+  },
+  {
+    "name": "SE Rutherford",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "Azhar Mahmood",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "TU Deshpande",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "DJ Thornely",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium, Right arm Offbreak"
+  },
+  {
+    "name": "M Kartik",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Mustafizur Rahman",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "RJW Topley",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "KP Appanna",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "NT Ellis",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "R Ashwin",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "T Stubbs",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "DJM Short",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Left arm Wrist spin"
+  },
+  {
+    "name": "IK Pathan",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "AD Nath",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "AA Jhunjhunwala",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "TM Srivastava",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Akash Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "R Shukla",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "A Kumble",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "S Sohal",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "JJ van der Wath",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "GJ Bailey",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "JM Bairstow",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "TA Boult",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "CJ Anderson",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "Ramandeep Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "BW Hilfenhaus",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "DJ Malan",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "GC Smith",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "JD Unadkat",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "MJ Santner",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "RA Jadeja",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "DNT Zoysa",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "PA Reddy",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "FH Edwards",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "Mohammad Ashraful",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak, Legbreak"
+  },
+  {
+    "name": "Salman Butt",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Abdul Basith",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "JDS Neesham",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "ML Hayden",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "SS Agarwal",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "JJ Bumrah",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "A Chandila",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "DM Bravo",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "HE van der Dussen",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "P Ray Barman",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "Rasikh Salam",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "AC Voges",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "RK Singh",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "L Balaji",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "B Sai Sudharsan",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "PWH de Silva",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "AM Nayar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "VVS Laxman",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "D Pretorius",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "VH Zol",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "VS Yeligati",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "JA Richardson",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "D Padikkal",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "AM Rahane",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "RR Bose",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "R Rampaul",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "A Chopra",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium, Right arm Offbreak"
+  },
+  {
+    "name": "R Dravid",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "C Nanda",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "Abdul Samad",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "LS Livingstone",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak, Legbreak"
+  },
+  {
+    "name": "HR Shokeen",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Yash Dayal",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "Karanveer Singh",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "YS Chahal",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "JE Taylor",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "W Jaffer",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "MC Henriques",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "B Akhil",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "MJ Henry",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "Kuldeep Yadav",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Left arm Wrist spin"
+  },
+  {
+    "name": "V Sehwag",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "PP Ojha",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "NA Saini",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "M Ntini",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "RE Levi",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "R McLaren",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "ND Doshi",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "N Rana",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium, Right arm Offbreak, Legbreak"
+  },
+  {
+    "name": "RV Pawar",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Yash Thakur",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "SM Harwood",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "CH Gayle",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "S Sreesanth",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "AL Menaria",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "KM Asif",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "N Pooran",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Mayank Dagar",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "MD Shanaka",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "F du Plessis",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "Yashpal Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "JD Ryder",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "SM Curran",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "M Vijay",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "SMSM Senanayake",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "C Munro",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "Gagandeep Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "S Rana",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "S Aravind",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "S Badree",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "AB McDonald",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "PJ Cummins",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "I Udana",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "M Ashwin",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak Googly"
+  },
+  {
+    "name": "T Thushara",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "DR Martyn",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "LRPL Taylor",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "PM Sarvesh Kumar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Sikandar Raza",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Abdur Razzak",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "DG Nalkande",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "J Syed Mohammad",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "KMA Paul",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "NLTC Perera",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "A Badoni",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "TK Curran",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "Anirudh Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "J Suchith",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "Shivam Mavi",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "CA Lynn",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "VR Iyer",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "DP Vijaykumar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Y Gnaneswara Rao",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "O Thomas",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "R Dhawan",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "BA Bhatt",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "TH David",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "CRD Fernando",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "R Ninan",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "A Choudhary",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium"
+  },
+  {
+    "name": "AS Joseph",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "D Brevis",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "CK Langeveldt",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "AB Barath",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "DR Shorey",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Mandeep Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "SM Katich",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Left arm Wrist spin"
+  },
+  {
+    "name": "Mohammed Siraj",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "JA Morkel",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "DR Smith",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "S Dhawan",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "GJ Maxwell",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "UA Birla",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "C de Grandhomme",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "YV Dhull",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "GB Hogg",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Left arm Wrist spin"
+  },
+  {
+    "name": "Harpreet Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "J Arunkumar",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "SJ Srivastava",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "R Sanjay Yadav",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "SB Wagh",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "KK Nair",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Harbhajan Singh",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "LMP Simmons",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "Shoaib Ahmed",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "D du Preez",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "AJ Turner",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "RV Gomez",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "SS Iyer",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak, Legbreak Googly"
+  },
+  {
+    "name": "AC Gilchrist",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "SS Cottrell",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast medium"
+  },
+  {
+    "name": "Parvez Rasool",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Mujeeb Ur Rahman",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "A Symonds",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium, Right arm Offbreak"
+  },
+  {
+    "name": "Harmeet Singh",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "JL Denly",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "RS Bopara",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Washington Sundar",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "Shashank Singh",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium, Right arm Offbreak"
+  },
+  {
+    "name": "A Nortje",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "A Dananjaya",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak, Legbreak"
+  },
+  {
+    "name": "S Kaul",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "Shubman Gill",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "M de Lange",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "WA Mota",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "MS Gony",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "X Thalaivan Sargunam",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "A Flintoff",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "SC Kuggeleijn",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "AS Rajpoot",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "SL Malinga",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "M Markande",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "MM Sharma",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "SB Bangar",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "Sohail Tanvir",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Medium fast"
+  },
+  {
+    "name": "BR Dunk",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "I Sharma",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "Akash Madhwal",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium fast"
+  },
+  {
+    "name": "SM Boland",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "H Sharma",
+    "bowl_type": "spin",
+    "bowl_arm": "unknown",
+    "source_style": "Legbreak"
+  },
+  {
+    "name": "AA Bilakhia",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "MJ Clarke",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "HC Brook",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "SC Ganguly",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "KM Jadhav",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "KA Pollard",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "PBB Rajapaksa",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "SE Bond",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast"
+  },
+  {
+    "name": "JPR Scantlebury-Searles",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "P Negi",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "DPMD Jayawardene",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "MG Johnson",
+    "bowl_type": "pace",
+    "bowl_arm": "left",
+    "source_style": "Left arm Fast"
+  },
+  {
+    "name": "RR Powar",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "FY Fazal",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "M Muralitharan",
+    "bowl_type": "spin",
+    "bowl_arm": "right",
+    "source_style": "Right arm Offbreak"
+  },
+  {
+    "name": "JR Hopes",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "VG Arora",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "AJ Hosein",
+    "bowl_type": "spin",
+    "bowl_arm": "left",
+    "source_style": "Slow Left arm Orthodox"
+  },
+  {
+    "name": "CJ Ferguson",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  },
+  {
+    "name": "KAJ Roach",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Fast medium"
+  },
+  {
+    "name": "EJG Morgan",
+    "bowl_type": "pace",
+    "bowl_arm": "right",
+    "source_style": "Right arm Medium"
+  }
+]
